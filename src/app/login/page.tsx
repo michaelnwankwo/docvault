@@ -7,6 +7,7 @@ import { ArrowRight, Loader2, Mail, ShieldCheck, Sparkles, Zap } from "lucide-re
 import { APP_NAME } from "@/lib/constants";
 import { setLocalSession } from "@/lib/pin";
 import { isSupabaseConfigured, getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { buildAuthCallbackUrl, sanitizeNextPath } from "@/lib/auth-redirect";
 import { forceLocalMode, getBackend, isForcedLocal } from "@/lib/data/storage";
 import { resetDemoVault, seedDemoVault } from "@/lib/demo";
 import { resolveSession } from "@/lib/session";
@@ -36,6 +37,9 @@ function LoginInner() {
   const router = useRouter();
   const params = useSearchParams();
   const autoDemo = params.get("demo") === "1";
+  // Post-login destination — sanitized (same-origin relative paths only).
+  const nextPath = sanitizeNextPath(params.get("next"));
+  const authError = params.get("error") === "auth";
 
   const [email, setEmail] = React.useState("");
   const [magicSent, setMagicSent] = React.useState(false);
@@ -87,7 +91,10 @@ function LoginInner() {
       const sb = getSupabaseBrowserClient();
       const { error } = await sb.auth.signInWithOtp({
         email,
-        options: { emailRedirectTo: `${window.location.origin}/dashboard` },
+        // Always the live origin the user is on (prod / preview / LAN) — never
+        // a hardcoded host. Lands on /auth/callback which exchanges the PKCE
+        // code server-side and forwards to the intended `next` path.
+        options: { emailRedirectTo: buildAuthCallbackUrl(window.location.origin, nextPath) },
       });
       if (error) setMagicError(error.message);
       else setMagicSent(true);
@@ -139,7 +146,7 @@ function LoginInner() {
                   <div className="font-medium">You&apos;re already signed in</div>
                   <div className="text-muted-foreground">Your vault is one tap away.</div>
                 </div>
-                <Button onClick={() => router.push("/dashboard")}>
+                <Button onClick={() => router.push(nextPath)}>
                   Continue <ArrowRight className="h-4 w-4" />
                 </Button>
               </CardContent>
@@ -152,6 +159,13 @@ function LoginInner() {
               Sign in to your vault, or jump straight into the live demo.
             </p>
           </div>
+
+          {authError && (
+            <div className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+              That sign-in link failed or expired (or was opened on a different
+              browser than the one that requested it). Request a fresh link below.
+            </div>
+          )}
 
           {/* Magic link */}
           <Card>

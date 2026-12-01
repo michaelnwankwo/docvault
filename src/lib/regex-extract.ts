@@ -9,7 +9,11 @@ import type { Category, Level, OcrTagSuggestion, Semester } from "@/lib/types";
 const SESSION_RE = /\b(20\d{2}\s*\/\s*20\d{2})\b/g;
 // Nigerian matric formats: "19/0401/025" (2/4/3), "19/0401025" (2/7), or bare 6-9 digits.
 const MATRIC_RE = /\b(\d{2}\/\d{4}\/\d{3}|\d{2}\/\d{3,5}|\d{6,9})\b/g;
-const MONEY_RE = /\b(?:NGN|N|₦)\s?([\d,]{3,})\b/gi;
+// ⚠ No leading `\b` before the currency symbol: ₦ (U+20A6) is not a word
+// character, so `\b` after a space never matches and "₦45,000" was silently
+// skipped. A prefix character class replaces it; thousands grouping is
+// explicit so "₦1,000, ₦2,000" doesn't swallow the trailing comma.
+const MONEY_RE = /(?:^|[^A-Za-z0-9₦])(?:NGN|N|₦)\s?(\d{1,3}(?:,\d{3})+|\d{3,})/gi;
 const COURSE_RE = /\b([A-Z]{3}\s?\d{3})\b/g;
 const DATE_RE = /\b(\d{1,2}[\/-]\d{1,2}[\/-](?:20)?\d{2})\b/g;
 const REF_RE =

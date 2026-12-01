@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ShieldCheck, Delete } from "lucide-react";
 import { resolveSession, type AppSession } from "@/lib/session";
 import { hashPin, isPinUnlocked, markPinUnlocked } from "@/lib/pin";
@@ -18,6 +18,7 @@ import { APP_NAME } from "@/lib/constants";
  */
 export function VaultGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [session, setSession] = React.useState<AppSession | null>(null);
   const [profile, setProfile] = React.useState<Profile | null>(null);
   const [phase, setPhase] = React.useState<"loading" | "pin" | "ready">("loading");
@@ -30,7 +31,8 @@ export function VaultGuard({ children }: { children: React.ReactNode }) {
       const s = await resolveSession();
       if (!alive) return;
       if (!s) {
-        router.replace("/login");
+        // Preserve the intended destination across the auth round-trip.
+        router.replace(`/login?next=${encodeURIComponent(pathname || "/dashboard")}`);
         return;
       }
       setSession(s);

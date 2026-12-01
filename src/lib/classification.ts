@@ -102,6 +102,21 @@ export async function computeContentHash(input: {
   return `fnv-${fnv1a(norm)}`;
 }
 
+/**
+ * Value-normalized amount comparison: "₦45,000.00", "45,000" and "45000"
+ * collapse to the same token (numeric), while non-numeric references
+ * ("UG/2024/08871") fall back to a whitespace-normalized string token.
+ */
+function normalizeAmountToken(value: string | null | undefined): string {
+  const raw = (value ?? "").trim().toLowerCase();
+  if (!raw) return "";
+  const stripped = raw
+    .replace(/₦|\bngn\b|\bnaira\b/g, "")
+    .replace(/[\s,]/g, "");
+  if (/^[+-]?\d+(\.\d+)?$/.test(stripped)) return `num:${Number.parseFloat(stripped)}`;
+  return `str:${raw.replace(/\s+/g, " ")}`;
+}
+
 /** Exact-hash matches plus near-duplicates (same matric+category+session with same amount/title). */
 export function findDuplicateCandidates(
   docs: DocRecord[],
@@ -123,9 +138,9 @@ export function findDuplicateCandidates(
       (d.matricNo ?? "") === (probe.matricNo ?? "") &&
       (d.session ?? "") === (probe.session ?? "");
     if (!sameCore) return false;
+    const probeAmount = normalizeAmountToken(probe.amountRef);
     const amountHit =
-      (probe.amountRef ?? "").length > 0 &&
-      (d.amountRef ?? "").toLowerCase() === (probe.amountRef ?? "").toLowerCase();
+      probeAmount.length > 0 && normalizeAmountToken(d.amountRef) === probeAmount;
     const titleHit = d.title.trim().toLowerCase() === probe.title.trim().toLowerCase();
     return amountHit || titleHit;
   });
