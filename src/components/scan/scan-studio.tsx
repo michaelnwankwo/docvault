@@ -28,7 +28,7 @@ import {
   warpPerspective,
 } from "@/lib/image-engine";
 import type { Category, CropPoint, DocRecord, EnhanceOptions, Level, OcrTagSuggestion, Semester, SuggestionState } from "@/lib/types";
-import { DEFAULT_ENHANCE } from "@/lib/types";
+import { DEFAULT_ENHANCE, PHYSICAL_LOCATION_PRESETS } from "@/lib/types";
 import { CATEGORIES, SEMESTERS } from "@/lib/types";
 import { CATEGORY_META, LEVEL_META, SEMESTER_META } from "@/lib/constants";
 import { computeContentHash, deriveSaveStamp, findDuplicateCandidates, STATE_LABELS } from "@/lib/classification";
@@ -497,6 +497,7 @@ export function ScanStudio() {
     session: "",
     matricNo: "",
     amountRef: "",
+    physicalLocation: "",
     tags: "",
   });
 
@@ -548,7 +549,9 @@ export function ScanStudio() {
         setSuggestion(s);
         if (result.state === "manual") {
           // Never silently guess level/semester/category — the user decides.
-          setForm({
+          // Physical location is user knowledge: preserved across pre-fills.
+          setForm((f) => ({
+            ...f,
             title: "",
             level: "",
             semester: "",
@@ -557,9 +560,10 @@ export function ScanStudio() {
             matricNo: profile?.matricNo ?? "",
             amountRef: "",
             tags: "",
-          });
+          }));
         } else {
-          setForm({
+          setForm((f) => ({
+            ...f,
             title: s.title,
             level: s.level,
             semester: s.semester,
@@ -568,7 +572,7 @@ export function ScanStudio() {
             matricNo: s.matric_no ?? profile?.matricNo ?? "",
             amountRef: s.amount_or_ref ?? "",
             tags: s.tags.join(", "),
-          });
+          }));
         }
       } catch {
         if (!controller.signal.aborted) {
@@ -644,6 +648,7 @@ export function ScanStudio() {
         needsReview: stamp.needsReview,
         amountRef,
         contentHash,
+        physicalLocation: form.physicalLocation.trim() || null,
       });
       setSavedId(doc.id);
       setStep("done");
@@ -857,6 +862,35 @@ export function ScanStudio() {
                     onChange={(e) => patchForm({ tags: e.target.value })}
                     placeholder="CSC 211, result, 2021/2022"
                   />
+                </div>
+                <div className="col-span-2 space-y-1.5">
+                  <Label htmlFor="hardcopy">Hardcopy / physical location (optional)</Label>
+                  <Input
+                    id="hardcopy"
+                    value={form.physicalLocation}
+                    onChange={(e) => patchForm({ physicalLocation: e.target.value })}
+                    placeholder="e.g. Blue Flat File — Top Drawer"
+                  />
+                  <div className="flex flex-wrap gap-1.5">
+                    {PHYSICAL_LOCATION_PRESETS.map((p) => (
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => patchForm({ physicalLocation: p })}
+                        className={cn(
+                          "focus-ring rounded-full border px-2.5 py-1 text-xs transition-colors",
+                          form.physicalLocation === p
+                            ? "border-primary/60 bg-primary/10 text-primary"
+                            : "border-border text-muted-foreground hover:bg-secondary hover:text-foreground"
+                        )}
+                      >
+                        {p}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Where is the paper original kept? Helps you find it — and powers the Recovery Sheet.
+                  </p>
                 </div>
               </div>
 

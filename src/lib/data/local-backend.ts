@@ -53,11 +53,14 @@ export class LocalVaultBackend implements VaultBackend {
 
   async listDocuments(): Promise<DocRecord[]> {
     const docs = await idbGetAll<DocRecord>(STORE_DOCS);
-    return docs.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+    return docs
+      .map((d) => ({ ...d, physicalLocation: d.physicalLocation ?? null }))
+      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
   }
 
   async getDocument(id: string): Promise<DocRecord | null> {
-    return idbGet<DocRecord>(STORE_DOCS, id);
+    const raw = await idbGet<DocRecord>(STORE_DOCS, id);
+    return raw ? { ...raw, physicalLocation: raw.physicalLocation ?? null } : null;
   }
 
   async addDocument(input: NewDocInput): Promise<DocRecord> {
@@ -76,6 +79,7 @@ export class LocalVaultBackend implements VaultBackend {
       ocrText: input.ocrText,
       issuedOn: input.issuedOn,
       source: input.source,
+      physicalLocation: input.physicalLocation ?? null,
       originalRef: `${id}:original`,
       cleanedRef: `${id}:cleaned`,
       sizeBytes: input.original.size + input.cleaned.size,

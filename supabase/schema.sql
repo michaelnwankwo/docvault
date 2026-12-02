@@ -46,6 +46,7 @@ create table if not exists public.documents (
   needs_review    boolean not null default false,
   amount_ref      text,
   content_hash    text,
+  physical_location text,
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now()
 );

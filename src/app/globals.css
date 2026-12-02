@@ -53,6 +53,18 @@
   body {
     @apply bg-background text-foreground antialiased;
     text-rendering: optimizeLegibility;
+    /* Ambient wash — two soft tonal glows for the glass surfaces to sit on. */
+    background-image:
+      radial-gradient(1100px 480px at 88% -8%, hsl(var(--primary) / 0.08), transparent 62%),
+      radial-gradient(880px 420px at -8% 108%, hsl(var(--accent) / 0.12), transparent 58%);
+    background-repeat: no-repeat;
+    background-color: hsl(var(--background));
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(1100px 480px at 88% -8%, hsl(var(--primary) / 0.14), transparent 62%),
+      radial-gradient(880px 420px at -8% 108%, hsl(var(--accent) / 0.10), transparent 58%);
   }
 
   ::selection {
@@ -61,8 +73,19 @@
 }
 
 @layer utilities {
+  /* Translucent card surface with hairline border and tonal depth. */
   .surface-card {
-    @apply rounded-lg border bg-card text-card-foreground shadow-sm;
+    @apply rounded-lg border border-border/70 bg-card/80 text-card-foreground shadow-sm backdrop-blur-md;
+    box-shadow: 0 1px 2px hsl(222 47% 11% / 0.05), inset 0 1px 0 hsl(0 0% 100% / 0.55);
+  }
+
+  .dark .surface-card {
+    box-shadow: 0 1px 2px hsl(0 0% 0% / 0.35), inset 0 1px 0 hsl(0 0% 100% / 0.06);
+  }
+
+  /* Frosted chrome for sticky headers / nav bars. */
+  .glass-strong {
+    @apply border-border/50 bg-card/80 backdrop-blur-xl;
   }
 
   .focus-ring {
@@ -82,6 +105,17 @@
 /* Print styles                                                        */
 /* ------------------------------------------------------------------ */
 @media print {
+  /* Glass off: the printed sheet is pure ink on paper. */
+  *, *::before, *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    background-image: none !important;
+  }
+  .surface-card {
+    background: #fff !important;
+    border-color: #000 !important;
+  }
   .no-print {
     display: none !important;
   }

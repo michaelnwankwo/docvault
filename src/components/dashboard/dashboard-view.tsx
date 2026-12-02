@@ -40,7 +40,7 @@ function KpiCard({
         <div className="flex items-start justify-between">
           <div>
             <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</div>
-            <div className="mt-1.5 text-2xl font-bold leading-none">{value}</div>
+            <div className="mt-1.5 text-2xl font-bold leading-none tabular-nums">{value}</div>
             {sub && <div className="mt-1.5 text-xs text-muted-foreground">{sub}</div>}
           </div>
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-primary">
@@ -111,7 +111,7 @@ export function DashboardView() {
     if (q.length < 2) return [];
     return docs
       .filter((d) => {
-        const hay = `${d.title} ${d.tags.join(" ")} ${d.ocrText} ${d.session ?? ""} ${d.matricNo ?? ""}`.toLowerCase();
+        const hay = `${d.title} ${d.tags.join(" ")} ${d.ocrText} ${d.session ?? ""} ${d.matricNo ?? ""} ${d.physicalLocation ?? ""}`.toLowerCase();
         return hay.includes(q);
       })
       .slice(0, 8);

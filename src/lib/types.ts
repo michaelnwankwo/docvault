@@ -59,7 +59,19 @@ export interface DocRecord {
   needsReview: boolean;
   amountRef: string | null;
   contentHash: string | null;
+  /** Where the physical paper original is kept ("Blue Flat File — Top Drawer"). */
+  physicalLocation: string | null;
 }
+
+/** Quick-fill presets for hardcopy / physical storage locations. */
+export const PHYSICAL_LOCATION_PRESETS = [
+  "Blue Flat File — Top Drawer",
+  "Hostel Wardrobe Box",
+  "Left with Faculty Officer",
+  "200L Clearance Folder",
+  "Departmental Office Shelf",
+  "Personal Document Safe",
+] as const;
 
 export interface NewDocInput {
   title: string;
@@ -80,6 +92,8 @@ export interface NewDocInput {
   needsReview?: boolean;
   amountRef?: string | null;
   contentHash?: string | null;
+  /** Hardcopy / physical storage location (optional). */
+  physicalLocation?: string | null;
 }
 
 export interface Profile {

@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useVault } from "@/lib/vault-context";
 import { getBackend } from "@/lib/data/storage";
+import { PHYSICAL_LOCATION_PRESETS } from "@/lib/types";
 import { exportSinglePdf } from "@/lib/pdf-engine";
 import type { Category, Level, Semester } from "@/lib/types";
 import { CATEGORIES, SEMESTERS } from "@/lib/types";
@@ -64,6 +65,7 @@ export function DocumentInspector({ docId }: { docId: string }) {
     session: "",
     matricNo: "",
     tags: "",
+    physicalLocation: "",
   });
 
   // Programme-scoped level options (the document's own level stays selectable
@@ -83,6 +85,7 @@ export function DocumentInspector({ docId }: { docId: string }) {
       session: doc.session ?? "",
       matricNo: doc.matricNo ?? "",
       tags: doc.tags.join(", "),
+      physicalLocation: doc.physicalLocation ?? "",
     });
     setAddedToBundle(loadSelection().includes(doc.id));
   }, [doc]);
@@ -161,6 +164,7 @@ export function DocumentInspector({ docId }: { docId: string }) {
         category: form.category,
         session: form.session.trim() || null,
         matricNo: form.matricNo.trim() || null,
+        physicalLocation: form.physicalLocation.trim() || null,
         tags: form.tags
           .split(",")
           .map((t) => t.trim())
@@ -393,6 +397,20 @@ export function DocumentInspector({ docId }: { docId: string }) {
                     <Label>Tags</Label>
                     <Input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} />
                   </div>
+                  <div className="space-y-1.5">
+                    <Label>Hardcopy / physical location</Label>
+                    <Input
+                      value={form.physicalLocation}
+                      onChange={(e) => setForm({ ...form, physicalLocation: e.target.value })}
+                      placeholder="e.g. Blue Flat File — Top Drawer"
+                      list="physical-location-presets"
+                    />
+                    <datalist id="physical-location-presets">
+                      {PHYSICAL_LOCATION_PRESETS.map((p) => (
+                        <option key={p} value={p} />
+                      ))}
+                    </datalist>
+                  </div>
                   <div className="flex gap-2">
                     <Button variant="outline" onClick={() => setEditing(false)}>Cancel</Button>
                     <Button className="flex-1" onClick={() => void saveMeta()} disabled={busy === "save"}>
@@ -412,6 +430,7 @@ export function DocumentInspector({ docId }: { docId: string }) {
                     ["Matric No", doc.matricNo ?? "—"],
                     ["Issued", formatDate(doc.issuedOn)],
                     ["Amount / Ref", doc.amountRef ?? "—"],
+                    ["Hardcopy location", doc.physicalLocation ?? "—"],
                     ["Filed by", doc.metadataSource === "ai" ? "AI suggestion" : doc.metadataSource === "regex" ? "Regex extraction" : "Manual entry"],
                     ["Tags", doc.tags.length ? doc.tags.join(", ") : "—"],
                   ].map(([k, v]) => (

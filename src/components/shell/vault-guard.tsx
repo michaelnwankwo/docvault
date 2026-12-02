@@ -2,10 +2,12 @@
 
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ShieldCheck, Delete } from "lucide-react";
+import Link from "next/link";
+import { ShieldCheck, Delete, AlertTriangle, RefreshCw } from "lucide-react";
 import { resolveSession, type AppSession } from "@/lib/session";
 import { hashPin, isPinUnlocked, markPinUnlocked } from "@/lib/pin";
 import { getBackend } from "@/lib/data/storage";
+import { withTimeout } from "@/lib/utils";
 import type { Profile } from "@/lib/types";
 import { VaultProvider } from "@/lib/vault-context";
 import { AppShell } from "@/components/shell/app-shell";
@@ -21,42 +23,66 @@ export function VaultGuard({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [session, setSession] = React.useState<AppSession | null>(null);
   const [profile, setProfile] = React.useState<Profile | null>(null);
-  const [phase, setPhase] = React.useState<"loading" | "pin" | "ready">("loading");
+  const [phase, setPhase] = React.useState<"loading" | "pin" | "ready" | "error">("loading");
   const [pin, setPin] = React.useState("");
   const [pinError, setPinError] = React.useState(false);
+  const [loadError, setLoadError] = React.useState<string | null>(null);
+  const [attempt, setAttempt] = React.useState(0);
 
   React.useEffect(() => {
     let alive = true;
+    // Hard watchdog: whatever happens below, the gate can NEVER stay stuck
+    // on "Opening your vault..." forever.
+    const watchdog = setTimeout(() => {
+      if (!alive) return;
+      setLoadError("Vault startup timed out. Check your connection and try again.");
+      setPhase("error");
+    }, 15000);
     (async () => {
-      const s = await resolveSession();
-      if (!alive) return;
-      if (!s) {
-        // Preserve the intended destination across the auth round-trip.
-        router.replace(`/login?next=${encodeURIComponent(pathname || "/dashboard")}`);
-        return;
-      }
-      setSession(s);
-      const backend = await getBackend();
-      let p = await backend.getProfile();
-      if (!p) {
-        p = await backend.upsertProfile({
-          userId: s.userId,
-          fullName: s.fullName,
-          email: s.email,
-        });
-      }
-      if (!alive) return;
-      setProfile(p);
-      if (p.pinHash && !isPinUnlocked()) {
-        setPhase("pin");
-      } else {
-        setPhase("ready");
+      try {
+        const s = await withTimeout(resolveSession(), 8000, "Sign-in check");
+        if (!alive) return;
+        if (!s) {
+          // Preserve the intended destination across the auth round-trip.
+          router.replace(`/login?next=${encodeURIComponent(pathname || "/dashboard")}`);
+          return;
+        }
+        setSession(s);
+        const backend = await getBackend();
+        // First-login bootstrap: create the profile row if none exists yet.
+        let p = await withTimeout(backend.getProfile(), 8000, "Profile load");
+        if (!p) {
+          p = await withTimeout(
+            backend.upsertProfile({
+              userId: s.userId,
+              fullName: s.fullName,
+              email: s.email,
+            }),
+            8000,
+            "Profile setup"
+          );
+        }
+        if (!alive) return;
+        setProfile(p);
+        setLoadError(null);
+        if (p.pinHash && !isPinUnlocked()) {
+          setPhase("pin");
+        } else {
+          setPhase("ready");
+        }
+      } catch (err) {
+        if (!alive) return;
+        setLoadError(err instanceof Error ? err.message : "Something went wrong while opening your vault.");
+        setPhase("error");
+      } finally {
+        clearTimeout(watchdog);
       }
     })();
     return () => {
       alive = false;
+      clearTimeout(watchdog);
     };
-  }, [router]);
+  }, [router, attempt]);
 
   const submitPin = async (value: string) => {
     if (!profile?.pinHash || value.length !== 4) return;
@@ -77,6 +103,44 @@ export function VaultGuard({ children }: { children: React.ReactNode }) {
     setPin(next);
     if (next.length === 4) void submitPin(next);
   };
+
+  if (phase === "error") {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+        <Card className="w-full max-w-md">
+          <CardHeader className="items-center text-center">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
+              <AlertTriangle className="h-6 w-6" />
+            </div>
+            <CardTitle>We couldn&apos;t open your vault</CardTitle>
+            <CardDescription className="text-balance">
+              {loadError ?? "Something went wrong while loading your documents."}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            <Button
+              className="w-full"
+              onClick={() => {
+                setLoadError(null);
+                setPhase("loading");
+                setAttempt((a) => a + 1);
+              }}
+            >
+              <RefreshCw className="h-4 w-4" />
+              Try again
+            </Button>
+            <Button variant="outline" className="w-full" asChild>
+              <Link href="/login">Back to login</Link>
+            </Button>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              If this keeps happening on a live vault, the database setup may be incomplete — re-run the setup
+              SQL in Supabase (see the go-live runbook), then retry.
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   if (phase === "loading" || !session) {
     return (

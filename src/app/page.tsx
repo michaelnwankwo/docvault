@@ -105,11 +105,11 @@ export default function LandingPage() {
         {/* Live preview card */}
         <div className="relative">
           <div className="absolute -inset-3 rounded-2xl bg-gradient-to-br from-primary/10 via-transparent to-accent" />
-          <div className="relative rounded-xl border bg-card p-5 shadow-xl">
+          <div className="relative rounded-xl border border-border/60 bg-card/70 p-5 shadow-xl backdrop-blur-xl">
             <div className="flex items-center justify-between">
               <div>
                 <div className="text-xs font-medium text-muted-foreground">ARCHIVE COMPLETENESS</div>
-                <div className="mt-1 text-2xl font-bold">78% Clearance Ready</div>
+                <div className="mt-1 text-2xl font-bold tabular-nums">78% Clearance Ready</div>
               </div>
               <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-accent text-primary">
                 <FileCheck2 className="h-5 w-5" />

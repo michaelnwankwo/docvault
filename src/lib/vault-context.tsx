@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import type { DocRecord, Level, NewDocInput, Profile, VaultStats } from "@/lib/types";
-import { computeVaultStats } from "@/lib/utils";
+import { computeVaultStats, withTimeout } from "@/lib/utils";
 import { programLevelsForProfile, visibleVaultLevels } from "@/lib/programs";
 import { getBackend, type VaultBackend } from "@/lib/data/storage";
 
@@ -46,15 +46,20 @@ export function VaultProvider({
 
   const load = React.useCallback(
     async (b: VaultBackend) => {
-      const [profileData, docList, pending] = await Promise.all([
-        b.getProfile(),
-        b.listDocuments(),
-        b.countPendingUploads(),
-      ]);
-      setProfile(profileData);
-      setDocs(docList);
-      setPendingUploads(pending);
-      setLoading(false);
+      try {
+        // Timeouts + finally: a hung or failing sync clears the loading gate
+        // instead of leaving the app frozen on an endless spinner.
+        const [profileData, docList, pending] = await Promise.all([
+          withTimeout(b.getProfile(), 12000, "Profile sync"),
+          withTimeout(b.listDocuments(), 12000, "Document sync"),
+          b.countPendingUploads(),
+        ]);
+        setProfile(profileData);
+        setDocs(docList);
+        setPendingUploads(pending);
+      } finally {
+        setLoading(false);
+      }
     },
     []
   );

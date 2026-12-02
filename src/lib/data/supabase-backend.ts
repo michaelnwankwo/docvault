@@ -17,6 +17,32 @@ interface PendingUpload {
 
 type Row = Record<string, unknown>;
 
+/**
+ * Sends a documents write, degrading gracefully when the remote DB predates
+ * `physical_location` (before migration-2026-12-03): the write is retried once
+ * without the column so a document save NEVER fails over a hardcopy note.
+ */
+async function sendDocWrite(
+  sb: ReturnType<typeof getSupabaseBrowserClient>,
+  run: (payload: Row) => PromiseLike<{ data: unknown; error: { message: string; code?: string } | null }>,
+  payload: Row
+): Promise<Row> {
+  const first = await run(payload);
+  if (!first.error) return first.data as Row;
+  const missingPhysical =
+    first.error.code === "PGRST204" ||
+    first.error.code === "42703" ||
+    /physical_location/i.test(first.error.message);
+  if (missingPhysical && "physical_location" in payload) {
+    const stripped: Row = { ...payload };
+    delete stripped.physical_location;
+    const second = await run(stripped);
+    if (!second.error) return second.data as Row;
+    throw new Error(second.error.message);
+  }
+  throw new Error(first.error.message);
+}
+
 function rowToDoc(row: Row): DocRecord {
   return {
     id: String(row.id),
@@ -45,6 +71,7 @@ function rowToDoc(row: Row): DocRecord {
     needsReview: Boolean(row.needs_review),
     amountRef: (row.amount_ref as string | null) ?? null,
     contentHash: (row.content_hash as string | null) ?? null,
+    physicalLocation: (row.physical_location as string | null) ?? null,
   };
 }
 
@@ -194,13 +221,16 @@ export class SupabaseVaultBackend implements VaultBackend {
       needs_review: input.needsReview ?? true,
       amount_ref: input.amountRef ?? null,
       content_hash: input.contentHash ?? null,
+      physical_location: input.physicalLocation ?? null,
     };
-    const { data, error } = await sb.from("documents").insert(payload).select().single();
-    if (error) {
+    let data: Row;
+    try {
+      data = await sendDocWrite(sb, (p) => sb.from("documents").insert(p).select().single(), payload);
+    } catch (err) {
       // Roll back any uploaded blobs best-effort, keep the record in local storage so nothing is lost.
       await idbSet(STORE_IMAGES, originalRef, input.original);
       await idbSet(STORE_IMAGES, cleanedRef, input.cleaned);
-      throw new Error(error.message);
+      throw err;
     }
 
     if (pending.length > 0) {
@@ -233,8 +263,12 @@ export class SupabaseVaultBackend implements VaultBackend {
     if (patch.needsReview !== undefined) payload.needs_review = patch.needsReview;
     if (patch.amountRef !== undefined) payload.amount_ref = patch.amountRef;
     if (patch.contentHash !== undefined) payload.content_hash = patch.contentHash;
-    const { data, error } = await sb.from("documents").update(payload).eq("id", id).select().single();
-    if (error) throw new Error(error.message);
+    if (patch.physicalLocation !== undefined) payload.physical_location = patch.physicalLocation;
+    const data = await sendDocWrite(
+      sb,
+      (p) => sb.from("documents").update(p).eq("id", id).select().single(),
+      payload
+    );
     return rowToDoc(data);
   }
 

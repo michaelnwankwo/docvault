@@ -70,6 +70,7 @@ export function RecoverySheet({ doc }: { doc: DocRecord }) {
     { label: "Date on document", value: doc.issuedOn ?? refs.dates[0] ?? null },
     { label: "Academic session", value: doc.session ?? refs.session },
     { label: "Matric number", value: doc.matricNo ?? refs.matricNo },
+    { label: "Last recorded physical location", value: doc.physicalLocation ?? null },
     { label: "Issuing office", value: refs.issuer ?? guide.office },
     { label: "Course codes", value: refs.courses.length > 0 ? refs.courses.join(", ") : null },
   ];

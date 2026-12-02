@@ -25,6 +25,15 @@ export async function seedDemoVault(
   if (backend.mode !== "local") return 0;
   await backend.upsertProfile({ ...DEMO_PROFILE, userId, pinHash: null });
 
+  // Rotating hardcopy locations so the demo shows the physical-location feature.
+  const DEMO_HARD_COPY_LOCATIONS = [
+    "Blue Flat File — Top Drawer",
+    "Hostel Wardrobe Box",
+    "Left with Faculty Officer",
+    "200L Clearance Folder",
+    "Departmental Office Shelf",
+    "Personal Document Safe",
+  ];
   const total = SEED_DOCS.length;
   let done = 0;
   for (const spec of SEED_DOCS) {
@@ -46,6 +55,7 @@ export async function seedDemoVault(
       source: "seed",
       original: originalBlob,
       cleaned: cleanedBlob,
+      physicalLocation: DEMO_HARD_COPY_LOCATIONS[done % DEMO_HARD_COPY_LOCATIONS.length],
       // Curated demo data: filed cleanly (regex-grade), never flagged for review.
       amountRef: extractAmountOrRef(spec.ocrText),
       ocrConfidence: 0.93,
