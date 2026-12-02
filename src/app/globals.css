@@ -5,7 +5,7 @@
 @layer base {
   /* ── Theme: ICE LIGHT — toggled in Settings → Preferences ─────────── */
   :root {
-    --background: 214 80% 96%;
+    --background: 216 30% 95%;
     --foreground: 222 55% 18%;
     --card: 0 0% 100%;
     --card-foreground: 222 55% 18%;
@@ -32,39 +32,39 @@
     --glass-tile: 255 255 255 / 0.42;
     --glass-chrome: 255 255 255 / 0.55;
     --glass-field: 255 255 255 / 0.65;
-    --glass-shadow: 29 78 216 / 0.12;
+    --glass-shadow: 216 30% 25% / 0.1;
   }
 
   /* ── Theme: COBALT NIGHT — the default presentation ───────────────── */
   .dark {
-    --background: 222 58% 10%;
-    --foreground: 210 80% 97%;
-    --card: 217 48% 22%;
-    --card-foreground: 210 80% 97%;
+    --background: 218 30% 10%;
+    --foreground: 210 25% 94%;
+    --card: 216 22% 17%;
+    --card-foreground: 210 25% 94%;
     --primary: 0 0% 100%; /* crisp white pills */
     --primary-foreground: 224 76% 46%; /* #1D4ED8 royal cobalt text */
-    --secondary: 0 0% 100%;
-    --secondary-foreground: 214 55% 20%;
-    --muted: 217 45% 24%;
-    --muted-foreground: 214 40% 78%;
-    --accent: 214 85% 55%;
-    --accent-foreground: 0 0% 100%;
+    --secondary: 215 18% 30%;
+    --secondary-foreground: 210 25% 92%;
+    --muted: 215 18% 22%;
+    --muted-foreground: 213 15% 72%;
+    --accent: 216 24% 30%;
+    --accent-foreground: 210 25% 92%;
     --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 35% 52%;
-    --input: 214 35% 48%;
-    --ring: 214 90% 70%;
-    --highlight: 214 85% 55%;
+    --border: 215 15% 42%;
+    --input: 215 15% 38%;
+    --ring: 224 76% 52%; /* #2563EB royal blue — key focus states */
+    --highlight: 224 76% 48%;
     --radius: 1.25rem;
 
-    /* Frosted-glass recipe (rgb + alpha) — cobalt night */
-    --glass-card: 255 255 255 / 0.12;
-    --glass-card-border: 255 255 255 / 0.2;
-    --glass-specular: 255 255 255 / 0.32;
-    --glass-tile: 255 255 255 / 0.1;
-    --glass-chrome: 255 255 255 / 0.1;
-    --glass-field: 255 255 255 / 0.1;
-    --glass-shadow: 2 8 24 / 0.38;
+    /* Frosted-glass recipe (rgb + alpha) — calm slate-navy glass */
+    --glass-card: 255 255 255 / 0.07;
+    --glass-card-border: 255 255 255 / 0.12;
+    --glass-specular: 255 255 255 / 0.22;
+    --glass-tile: 255 255 255 / 0.06;
+    --glass-chrome: 255 255 255 / 0.06;
+    --glass-field: 255 255 255 / 0.06;
+    --glass-shadow: 2 6 18 / 0.32;
   }
 
   * {
@@ -75,21 +75,21 @@
     @apply text-foreground antialiased;
     text-rendering: optimizeLegibility;
     background-color: hsl(var(--background));
-    /* Ice canvas — airy sky depth behind the frosted surfaces */
+    /* Calm ice canvas — airy cool-neutral depth behind the frosted surfaces */
     background-image:
-      radial-gradient(1100px 560px at 88% -8%, rgba(59, 130, 246, 0.3), transparent 62%),
-      radial-gradient(880px 520px at -8% 108%, rgba(147, 197, 253, 0.4), transparent 58%),
-      linear-gradient(180deg, #eef4ff 0%, #e3edff 52%, #dbe7ff 100%);
+      radial-gradient(1100px 560px at 88% -8%, rgba(59, 130, 246, 0.14), transparent 62%),
+      radial-gradient(880px 520px at -8% 108%, rgba(148, 163, 204, 0.22), transparent 58%),
+      linear-gradient(180deg, #f1f4f9 0%, #e9eef6 52%, #e2e9f2 100%);
   }
 
   .dark body {
     background-color: hsl(var(--background));
-    /* Cobalt night — deep-to-mid royal navy with soft light blooms */
+    /* Calm slate-navy night — restrained depth, royal blue kept for accents */
     background-image:
-      radial-gradient(1200px 640px at 85% -12%, rgba(37, 99, 235, 0.55), transparent 62%),
-      radial-gradient(920px 560px at -12% 112%, rgba(59, 130, 246, 0.4), transparent 58%),
-      radial-gradient(680px 420px at 18% 12%, rgba(147, 197, 253, 0.16), transparent 52%),
-      linear-gradient(180deg, #0a1a3f 0%, #0e2a63 48%, #0b1f4e 100%);
+      radial-gradient(1150px 620px at 84% -10%, rgba(148, 163, 204, 0.13), transparent 60%),
+      radial-gradient(900px 520px at -10% 110%, rgba(59, 130, 246, 0.1), transparent 58%),
+      radial-gradient(620px 400px at 16% 10%, rgba(226, 232, 240, 0.05), transparent 50%),
+      linear-gradient(180deg, #0e1626 0%, #131e33 50%, #0f182b 100%);
   }
 
   ::selection {

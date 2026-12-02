@@ -173,8 +173,8 @@ export function DashboardView() {
         <KpiCard
           icon={pendingUploads > 0 ? CloudUpload : Files}
           label="Sync Status"
-          value={pendingUploads > 0 ? `${pendingUploads} pending` : "All synced"}
-          sub={`${stats.perLevel.general.total + (stats.perLevel["100l"]?.total ?? 0)}+ docs secured · ${stats.totalDocs} total`}
+          value={pendingUploads > 0 ? `${pendingUploads} pending` : "Up to date"}
+          sub={`${stats.totalDocs} document${stats.totalDocs === 1 ? "" : "s"} in vault`}
         >
           {pendingUploads > 0 && (
             <Button size="sm" variant="outline" className="mt-3 w-full" onClick={() => void flushPending()}>
