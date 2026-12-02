@@ -175,9 +175,9 @@ export function SettingsView() {
     try {
       const backend = await getBackend();
       await resetDemoVault(backend, profile?.userId ?? "demo-user", setSeedProgress);
-      setNotice("Demo records reloaded — 25 documents restored ✅");
+      setNotice("Sample documents reloaded ✅");
     } catch {
-      setNotice("Demo reset failed — try again.");
+      setNotice("Could not reload the samples — try again.");
     } finally {
       setBusy(null);
     }
@@ -196,7 +196,7 @@ export function SettingsView() {
       }
       router.push("/login");
     } catch {
-      setNotice("Could not switch vault mode — try again.");
+      setNotice("Could not switch vaults — try again.");
       setBusy(null);
     }
   };
@@ -206,7 +206,7 @@ export function SettingsView() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Account Settings</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Profile, security & privacy controls, preferences and demo tools.
+          Profile, security, privacy and appearance controls.
         </p>
       </div>
 
@@ -275,7 +275,7 @@ export function SettingsView() {
               <select
                 value={profileForm.programTrack}
                 onChange={(e) => setProfileForm({ ...profileForm, programTrack: e.target.value as ProgramTrack })}
-                className="focus-ring h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                className="focus-ring h-10 w-full rounded-md border border-border/60 bg-secondary/25 px-3 text-sm"
               >
                 {PROGRAM_TRACKS.map((t) => (
                   <option key={t} value={t}>
@@ -293,7 +293,7 @@ export function SettingsView() {
               <select
                 value={profileForm.currentLevel}
                 onChange={(e) => setProfileForm({ ...profileForm, currentLevel: e.target.value as Level })}
-                className="focus-ring h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                className="focus-ring h-10 w-full rounded-md border border-border/60 bg-secondary/25 px-3 text-sm"
               >
                 {currentLevelOptions.map((l) => (
                   <option key={l} value={l}>
@@ -398,55 +398,14 @@ export function SettingsView() {
             </div>
           </div>
 
-          <div className="rounded-md bg-secondary/60 p-3 text-xs text-muted-foreground">
-            🔒 Your records are yours: stored with owner-only access rules, never sold, deletable at
-            any time. Vault mode: <span className="font-medium capitalize">{mode}</span> ·{" "}
-            {stats.totalDocs} documents · {formatBytes(stats.storageBytes)} secured.
+          <div className="surface-tile p-3 text-xs text-muted-foreground">
+            🔒 Your records are yours: private to your account, never sold, deletable at any
+            time. <span className="tabular-nums">{stats.totalDocs}</span> documents ·{" "}
+            <span className="tabular-nums">{formatBytes(stats.storageBytes)}</span> secured.
           </div>
         </CardContent>
       </Card>
 
-      {/* Vault mode — explicit exit from demo into the live Supabase vault */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Cloud className="h-4 w-4 text-primary" />
-            Vault Mode
-          </CardTitle>
-          <CardDescription>
-            Live mode stores documents in your own Supabase project (Postgres + private Storage).
-            Demo mode is device-local and never leaves this browser.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border px-4 py-3">
-            <div className="flex items-center gap-3">
-              {mode === "supabase" ? (
-                <Badge variant="success">● Live · Supabase</Badge>
-              ) : (
-                <Badge variant="warning">● Local Demo Vault</Badge>
-              )}
-              <div className="text-xs text-muted-foreground">
-                {mode === "supabase"
-                  ? "Signed in live — documents sync to Supabase Storage & Postgres."
-                  : supabaseOn
-                    ? "Demo/local mode is active on this device."
-                    : "Supabase is not configured on this build — add keys to .env.local to go live."}
-              </div>
-            </div>
-            {mode !== "supabase" && supabaseOn && (
-              <Button onClick={() => void exitDemoToLive()} disabled={busy === "mode"}>
-                {busy === "mode" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Cloud className="h-4 w-4" />}
-                Exit demo — switch to live Supabase
-              </Button>
-            )}
-          </div>
-          <p className="text-xs text-muted-foreground">
-            Switching modes never deletes data: the demo vault stays on this device, and your live
-            vault stays in Supabase.
-          </p>
-        </CardContent>
-      </Card>
 
       {/* Preferences — discreet dark mode lives HERE only */}
       <Card>
@@ -455,43 +414,44 @@ export function SettingsView() {
             <Moon className="h-4 w-4 text-primary" />
             Preferences · Appearance
           </CardTitle>
-          <CardDescription>Light is the default. Dark mode is available for night reading.</CardDescription>
+          <CardDescription>Cobalt night is the default look. Switch on ice light for daytime reading.</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-between rounded-md border px-4 py-3">
             <div className="flex items-center gap-3">
-              {mounted && theme === "dark" ? (
-                <Moon className="h-4 w-4 text-primary" />
-              ) : (
+              {mounted && theme === "light" ? (
                 <Sun className="h-4 w-4 text-amber-500" />
+              ) : (
+                <Moon className="h-4 w-4 text-primary" />
               )}
               <div>
-                <div className="text-sm font-medium">Dark mode</div>
+                <div className="text-sm font-medium">Ice light mode</div>
                 <div className="text-xs text-muted-foreground">
-                  {mounted ? (theme === "dark" ? "On — night reading theme" : "Off — light theme") : "Loading…"}
+                  {mounted ? (theme === "light" ? "On — airy ice-blue theme" : "Off — cobalt night (default)") : "Loading…"}
                 </div>
               </div>
             </div>
             {mounted && (
               <Switch
-                checked={theme === "dark"}
-                onCheckedChange={(v) => setTheme(v ? "dark" : "light")}
+                checked={theme === "light"}
+                onCheckedChange={(v) => setTheme(v ? "light" : "dark")}
               />
             )}
           </div>
         </CardContent>
       </Card>
 
-      {/* Demo controls — only ever available in local demo mode */}
+      {/* Sample vault tools — only while exploring sample documents */}
       {mode === "local" && (
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <Database className="h-4 w-4 text-primary" />
-            Demo Controls
+            Sample vault
           </CardTitle>
           <CardDescription>
-            Stage-demo recovery: reload the 25 realistic Nigerian student records at any time.
+            You're exploring DOCvault with sample documents. Switch to your real vault to file your
+            own — the samples stay safe on this device.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -499,7 +459,7 @@ export function SettingsView() {
             <div className="space-y-2 rounded-md border bg-secondary/50 p-4">
               <div className="flex items-center gap-2 text-sm font-medium">
                 <Loader2 className="h-4 w-4 animate-spin text-primary" />
-                Rebuilding demo vault…
+                Reloading sample documents…
               </div>
               <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
                 <div
@@ -510,18 +470,30 @@ export function SettingsView() {
                 />
               </div>
               <div className="text-xs text-muted-foreground">
-                {seedProgress.done} / {seedProgress.total} documents regenerated
+                {seedProgress.done} / {seedProgress.total} samples restored
               </div>
             </div>
           ) : (
-            <Button variant="outline" onClick={() => void resetDemo()}>
-              <RefreshCw className="h-4 w-4" />
-              Load / Reset 25 realistic student records
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              {supabaseOn && (
+                <Button onClick={() => void exitDemoToLive()} disabled={busy === "mode"}>
+                  {busy === "mode" ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Cloud className="h-4 w-4" />
+                  )}
+                  Switch to my real vault
+                </Button>
+              )}
+              <Button variant="outline" onClick={() => void resetDemo()}>
+                <RefreshCw className="h-4 w-4" />
+                Reload sample documents
+              </Button>
+            </div>
           )}
           <p className="text-xs text-muted-foreground">
-            Replaces everything in the vault with the demo cohort: result slips, fee receipts,
-            admission letters and clearance forms across General–500L.
+            Reloading replaces the sample set — result slips, fee receipts, admission letters and
+            clearance forms across General–500L.
           </p>
         </CardContent>
       </Card>

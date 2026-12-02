@@ -4,14 +4,14 @@ import * as React from "react";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 
 /**
- * Theme: LIGHT by default (blue-minimalist institutional look).
- * The dark-mode toggle lives ONLY in /settings → Preferences.
+ * Theme: COBALT NIGHT by default (deep royal-blue frosted-glass look).
+ * The appearance toggle (ice light) lives ONLY in /settings → Preferences.
  */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="light"
+      defaultTheme="dark"
       enableSystem={false}
       disableTransitionOnChange
     >

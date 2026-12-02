@@ -106,7 +106,7 @@ export function VaultGuard({ children }: { children: React.ReactNode }) {
 
   if (phase === "error") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="flex min-h-screen items-center justify-center px-4">
         <Card className="w-full max-w-md">
           <CardHeader className="items-center text-center">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
@@ -144,7 +144,7 @@ export function VaultGuard({ children }: { children: React.ReactNode }) {
 
   if (phase === "loading" || !session) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
+      <div className="flex min-h-screen items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="flex h-12 w-12 animate-pulse items-center justify-center rounded-xl bg-primary text-primary-foreground">
             <ShieldCheck className="h-6 w-6" />
@@ -157,7 +157,7 @@ export function VaultGuard({ children }: { children: React.ReactNode }) {
 
   if (phase === "pin") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="flex min-h-screen items-center justify-center px-4">
         <Card className="w-full max-w-sm animate-scale-in">
           <CardHeader className="items-center text-center">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-primary">

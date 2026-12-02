@@ -357,7 +357,7 @@ export function DocumentInspector({ docId }: { docId: string }) {
                       <select
                         value={form.level}
                         onChange={(e) => setForm({ ...form, level: e.target.value as Level })}
-                        className="focus-ring h-9 w-full rounded-md border border-input bg-background px-2 text-sm"
+                        className="focus-ring h-9 w-full rounded-md border border-border/60 bg-secondary/25 px-2 text-sm"
                       >
                         {levelOptions.map((l) => (
                           <option key={l} value={l}>{LEVEL_META[l]?.label ?? l}</option>
@@ -369,7 +369,7 @@ export function DocumentInspector({ docId }: { docId: string }) {
                       <select
                         value={form.semester}
                         onChange={(e) => setForm({ ...form, semester: e.target.value as Semester })}
-                        className="focus-ring h-9 w-full rounded-md border border-input bg-background px-2 text-sm"
+                        className="focus-ring h-9 w-full rounded-md border border-border/60 bg-secondary/25 px-2 text-sm"
                       >
                         {SEMESTERS.map((s) => (
                           <option key={s} value={s}>{SEMESTER_META[s].label}</option>
@@ -381,7 +381,7 @@ export function DocumentInspector({ docId }: { docId: string }) {
                       <select
                         value={form.category}
                         onChange={(e) => setForm({ ...form, category: e.target.value as Category })}
-                        className="focus-ring h-9 w-full rounded-md border border-input bg-background px-2 text-sm"
+                        className="focus-ring h-9 w-full rounded-md border border-border/60 bg-secondary/25 px-2 text-sm"
                       >
                         {CATEGORIES.map((c) => (
                           <option key={c} value={c}>{CATEGORY_META[c].label}</option>

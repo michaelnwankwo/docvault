@@ -194,7 +194,7 @@ export function DashboardView() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder='Search everything… try "45,000" or "CSC 304" or "hostel"'
-                className="focus-ring h-11 w-full rounded-md border border-input bg-background pl-9 pr-3 text-sm shadow-sm placeholder:text-muted-foreground"
+                className="focus-ring h-11 w-full rounded-md border border-border/60 bg-secondary/25 pl-9 pr-3 text-sm shadow-sm placeholder:text-muted-foreground"
               />
               {results.length > 0 && (
                 <div className="absolute inset-x-0 top-12 z-20 overflow-hidden rounded-md border bg-card shadow-lg">

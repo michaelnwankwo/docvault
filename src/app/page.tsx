@@ -43,7 +43,7 @@ const PREVIEW_LEVELS = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       {/* Nav */}
       <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 lg:px-8">
         <div className="flex items-center gap-2.5">
@@ -57,7 +57,7 @@ export default function LandingPage() {
         </div>
         <Link
           href="/login"
-          className="focus-ring inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow hover:bg-primary/90"
+              className="focus-ring inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow hover:bg-primary/90"
         >
           Enter Vault
           <ArrowRight className="h-4 w-4" />
@@ -85,14 +85,14 @@ export default function LandingPage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/login"
-              className="focus-ring inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-medium text-primary-foreground shadow hover:bg-primary/90"
+              className="focus-ring inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-medium text-primary-foreground shadow hover:bg-primary/90"
             >
               Enter Vault / Sign In
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/login?demo=1"
-              className="focus-ring inline-flex items-center gap-2 rounded-md border bg-card px-6 py-3 text-base font-medium shadow-sm hover:bg-accent"
+              className="focus-ring inline-flex items-center gap-2 rounded-full border border-border/60 bg-secondary/20 px-6 py-3 text-base font-medium hover:bg-secondary/35 hover:text-foreground"
             >
               ⚡ One-Click Demo Mode
             </Link>
@@ -105,7 +105,7 @@ export default function LandingPage() {
         {/* Live preview card */}
         <div className="relative">
           <div className="absolute -inset-3 rounded-2xl bg-gradient-to-br from-primary/10 via-transparent to-accent" />
-          <div className="relative rounded-xl border border-border/60 bg-card/70 p-5 shadow-xl backdrop-blur-xl">
+          <div className="surface-card relative p-5">
             <div className="flex items-center justify-between">
               <div>
                 <div className="text-xs font-medium text-muted-foreground">ARCHIVE COMPLETENESS</div>

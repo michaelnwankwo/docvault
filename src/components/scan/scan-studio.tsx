@@ -779,7 +779,7 @@ export function ScanStudio() {
                     value={form.level}
                     onChange={(e) => patchForm({ level: e.target.value as Level })}
                     className={cn(
-                      "focus-ring h-10 w-full rounded-md border border-input bg-background px-3 text-sm",
+                      "focus-ring h-10 w-full rounded-md border border-border/60 bg-secondary/25 px-3 text-sm",
                       suggestionState === "review" && !userEdited && form.level ? "ring-2 ring-amber-400/70" : ""
                     )}
                   >
@@ -797,7 +797,7 @@ export function ScanStudio() {
                     value={form.semester}
                     onChange={(e) => patchForm({ semester: e.target.value as Semester })}
                     className={cn(
-                      "focus-ring h-10 w-full rounded-md border border-input bg-background px-3 text-sm",
+                      "focus-ring h-10 w-full rounded-md border border-border/60 bg-secondary/25 px-3 text-sm",
                       suggestionState === "review" && !userEdited && form.semester ? "ring-2 ring-amber-400/70" : ""
                     )}
                   >
@@ -815,7 +815,7 @@ export function ScanStudio() {
                     value={form.category}
                     onChange={(e) => patchForm({ category: e.target.value as Category })}
                     className={cn(
-                      "focus-ring h-10 w-full rounded-md border border-input bg-background px-3 text-sm",
+                      "focus-ring h-10 w-full rounded-md border border-border/60 bg-secondary/25 px-3 text-sm",
                       suggestionState === "review" && !userEdited && form.category ? "ring-2 ring-amber-400/70" : ""
                     )}
                   >

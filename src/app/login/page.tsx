@@ -23,7 +23,7 @@ export default function LoginPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="flex min-h-screen items-center justify-center">
           <Loader2 className="h-6 w-6 animate-spin text-primary" />
         </div>
       }
@@ -106,7 +106,7 @@ function LoginInner() {
   };
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex min-h-screen">
       {/* Brand panel */}
       <div className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-primary p-10 text-primary-foreground lg:flex">
         <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10" />
@@ -235,7 +235,7 @@ function LoginInner() {
               </CardTitle>
               <CardDescription>
                 Instant access to a fully seeded vault — 25 realistic Nigerian student documents
-                across 100L–500L. Perfect for the live stage demo.
+                across 100L–500L. Look around before you sign in.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">

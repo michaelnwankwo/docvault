@@ -3,47 +3,68 @@
 @tailwind utilities;
 
 @layer base {
+  /* ── Theme: ICE LIGHT — toggled in Settings → Preferences ─────────── */
   :root {
-    --background: 220 20% 98%;
-    --foreground: 222 47% 11%;
+    --background: 214 80% 96%;
+    --foreground: 222 55% 18%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --primary: 224 76% 48%;
+    --card-foreground: 222 55% 18%;
+    --primary: 224 76% 48%; /* #1D4ED8 royal cobalt */
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 220 14% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 214 95% 93%;
-    --accent-foreground: 224 76% 40%;
+    --secondary: 214 60% 88%;
+    --secondary-foreground: 222 55% 22%;
+    --muted: 214 50% 90%;
+    --muted-foreground: 215 28% 40%;
+    --accent: 214 90% 82%;
+    --accent-foreground: 224 76% 30%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
+    --border: 214 45% 78%;
+    --input: 214 45% 72%;
     --ring: 224 76% 48%;
     --highlight: 214 95% 93%;
-    --radius: 0.625rem;
+    --radius: 1.25rem;
+
+    /* Frosted-glass recipe (rgb + alpha) — ice theme */
+    --glass-card: 255 255 255 / 0.55;
+    --glass-card-border: 255 255 255 / 0.85;
+    --glass-specular: 255 255 255 / 0.95;
+    --glass-tile: 255 255 255 / 0.42;
+    --glass-chrome: 255 255 255 / 0.55;
+    --glass-field: 255 255 255 / 0.65;
+    --glass-shadow: 29 78 216 / 0.12;
   }
 
+  /* ── Theme: COBALT NIGHT — the default presentation ───────────────── */
   .dark {
-    --background: 222 47% 7%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 10%;
-    --card-foreground: 210 40% 98%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 217 33% 14%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 14%;
-    --muted-foreground: 215 20% 70%;
-    --accent: 217 33% 18%;
-    --accent-foreground: 214 90% 78%;
-    --destructive: 0 72% 51%;
+    --background: 222 58% 10%;
+    --foreground: 210 80% 97%;
+    --card: 217 48% 22%;
+    --card-foreground: 210 80% 97%;
+    --primary: 0 0% 100%; /* crisp white pills */
+    --primary-foreground: 224 76% 46%; /* #1D4ED8 royal cobalt text */
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 214 55% 20%;
+    --muted: 217 45% 24%;
+    --muted-foreground: 214 40% 78%;
+    --accent: 214 85% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 217 33% 18%;
-    --input: 217 33% 18%;
-    --ring: 217 91% 60%;
-    --highlight: 217 33% 18%;
+    --border: 214 35% 52%;
+    --input: 214 35% 48%;
+    --ring: 214 90% 70%;
+    --highlight: 214 85% 55%;
+    --radius: 1.25rem;
+
+    /* Frosted-glass recipe (rgb + alpha) — cobalt night */
+    --glass-card: 255 255 255 / 0.12;
+    --glass-card-border: 255 255 255 / 0.2;
+    --glass-specular: 255 255 255 / 0.32;
+    --glass-tile: 255 255 255 / 0.1;
+    --glass-chrome: 255 255 255 / 0.1;
+    --glass-field: 255 255 255 / 0.1;
+    --glass-shadow: 2 8 24 / 0.38;
   }
 
   * {
@@ -51,47 +72,88 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply text-foreground antialiased;
     text-rendering: optimizeLegibility;
-    /* Ambient wash — two soft tonal glows for the glass surfaces to sit on. */
-    background-image:
-      radial-gradient(1100px 480px at 88% -8%, hsl(var(--primary) / 0.08), transparent 62%),
-      radial-gradient(880px 420px at -8% 108%, hsl(var(--accent) / 0.12), transparent 58%);
-    background-repeat: no-repeat;
     background-color: hsl(var(--background));
+    /* Ice canvas — airy sky depth behind the frosted surfaces */
+    background-image:
+      radial-gradient(1100px 560px at 88% -8%, rgba(59, 130, 246, 0.3), transparent 62%),
+      radial-gradient(880px 520px at -8% 108%, rgba(147, 197, 253, 0.4), transparent 58%),
+      linear-gradient(180deg, #eef4ff 0%, #e3edff 52%, #dbe7ff 100%);
   }
 
   .dark body {
+    background-color: hsl(var(--background));
+    /* Cobalt night — deep-to-mid royal navy with soft light blooms */
     background-image:
-      radial-gradient(1100px 480px at 88% -8%, hsl(var(--primary) / 0.14), transparent 62%),
-      radial-gradient(880px 420px at -8% 108%, hsl(var(--accent) / 0.10), transparent 58%);
+      radial-gradient(1200px 640px at 85% -12%, rgba(37, 99, 235, 0.55), transparent 62%),
+      radial-gradient(920px 560px at -12% 112%, rgba(59, 130, 246, 0.4), transparent 58%),
+      radial-gradient(680px 420px at 18% 12%, rgba(147, 197, 253, 0.16), transparent 52%),
+      linear-gradient(180deg, #0a1a3f 0%, #0e2a63 48%, #0b1f4e 100%);
   }
 
   ::selection {
-    background: hsl(var(--primary) / 0.18);
+    background: hsl(var(--primary) / 0.25);
   }
 }
 
 @layer utilities {
-  /* Translucent card surface with hairline border and tonal depth. */
+  /* ── Frosted-glass surfaces (DOCvault royal cobalt system) ────────── */
+
+  /* Main cards / panels / modals: white/12 glass, specular top-left edge */
   .surface-card {
-    @apply rounded-lg border border-border/70 bg-card/80 text-card-foreground shadow-sm backdrop-blur-md;
-    box-shadow: 0 1px 2px hsl(222 47% 11% / 0.05), inset 0 1px 0 hsl(0 0% 100% / 0.55);
+    border-radius: calc(var(--radius) + 4px); /* 24px */
+    background-color: rgb(var(--glass-card));
+    border: 1px solid rgb(var(--glass-card-border));
+    border-top-color: rgb(var(--glass-specular));
+    border-left-color: rgb(var(--glass-specular));
+    backdrop-filter: blur(24px) saturate(1.5);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5);
+    box-shadow:
+      0 12px 32px rgb(var(--glass-shadow)),
+      inset 0 1px 0 rgb(var(--glass-specular));
+    color: hsl(var(--card-foreground));
   }
 
-  .dark .surface-card {
-    box-shadow: 0 1px 2px hsl(0 0% 0% / 0.35), inset 0 1px 0 hsl(0 0% 100% / 0.06);
+  /* Nested tiles inside cards: quieter inner glass */
+  .surface-tile {
+    border-radius: var(--radius); /* 20px */
+    background-color: rgb(var(--glass-tile));
+    border: 1px solid rgb(var(--glass-card-border));
+    border-top-color: rgb(var(--glass-specular));
+    border-left-color: rgb(var(--glass-specular));
   }
 
-  /* Frosted chrome for sticky headers / nav bars. */
+  /* Sticky headers / sidebar / floating dock chrome */
   .glass-strong {
-    @apply border-border/50 bg-card/80 backdrop-blur-xl;
+    background-color: rgb(var(--glass-chrome));
+    border-color: rgb(var(--glass-card-border));
+    backdrop-filter: blur(24px) saturate(1.5);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5);
+    box-shadow: 0 12px 32px rgb(var(--glass-shadow));
+  }
+
+  /* Frosted form fields */
+  .frost-field {
+    background-color: rgb(var(--glass-field));
+    border-color: rgb(var(--glass-card-border));
+  }
+
+  /* High-contrast solid pill for active nav / tabs / primary toggles */
+  .pill-active {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border-radius: 9999px;
+    box-shadow: 0 4px 14px rgb(var(--glass-shadow));
   }
 
   .focus-ring {
-    @apply outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
   }
 
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
   .scrollbar-thin::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -112,9 +174,18 @@
     box-shadow: none !important;
     background-image: none !important;
   }
-  .surface-card {
+  .surface-card,
+  .surface-tile,
+  .glass-strong,
+  .frost-field {
     background: #fff !important;
     border-color: #000 !important;
+    color: #000 !important;
+  }
+  .pill-active {
+    background: #fff !important;
+    color: #000 !important;
+    border: 1px solid #000 !important;
   }
   .no-print {
     display: none !important;
