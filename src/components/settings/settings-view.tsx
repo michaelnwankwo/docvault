@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
 import {
   Cloud,
   Database,
@@ -10,10 +9,8 @@ import {
   KeyRound,
   Loader2,
   LogOut,
-  Moon,
   RefreshCw,
   ShieldCheck,
-  Sun,
   Trash2,
   User,
 } from "lucide-react";
@@ -39,7 +36,6 @@ import {
   Input,
   Label,
   Separator,
-  Switch,
 } from "@/components/ui";
 
 export function SettingsView() {
@@ -61,10 +57,7 @@ export function SettingsView() {
   const [notice, setNotice] = React.useState<string | null>(null);
   const [seedProgress, setSeedProgress] = React.useState({ done: 0, total: 25 });
 
-  // next-themes: avoid hydration mismatch — render toggle only after mount.
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
+
 
   React.useEffect(() => {
     if (!profile) return;
@@ -206,7 +199,7 @@ export function SettingsView() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Account Settings</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Profile, security, privacy and appearance controls.
+          Profile, security and privacy controls.
         </p>
       </div>
 
@@ -406,40 +399,6 @@ export function SettingsView() {
         </CardContent>
       </Card>
 
-
-      {/* Preferences — discreet dark mode lives HERE only */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Moon className="h-4 w-4 text-primary" />
-            Preferences · Appearance
-          </CardTitle>
-          <CardDescription>Cobalt night is the default look. Switch on ice light for daytime reading.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex items-center justify-between rounded-md border px-4 py-3">
-            <div className="flex items-center gap-3">
-              {mounted && theme === "light" ? (
-                <Sun className="h-4 w-4 text-amber-500" />
-              ) : (
-                <Moon className="h-4 w-4 text-primary" />
-              )}
-              <div>
-                <div className="text-sm font-medium">Ice light mode</div>
-                <div className="text-xs text-muted-foreground">
-                  {mounted ? (theme === "light" ? "On — airy ice-blue theme" : "Off — cobalt night (default)") : "Loading…"}
-                </div>
-              </div>
-            </div>
-            {mounted && (
-              <Switch
-                checked={theme === "light"}
-                onCheckedChange={(v) => setTheme(v ? "light" : "dark")}
-              />
-            )}
-          </div>
-        </CardContent>
-      </Card>
 
       {/* Sample vault tools — only while exploring sample documents */}
       {mode === "local" && (

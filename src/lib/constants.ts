@@ -95,6 +95,5 @@ export const JPEG_QUALITY = 0.75;
 export const FREE_DOC_LIMIT = 30;
 export const PIN_SALT = "docvault-pin-v1";
 export const LOCAL_USER_KEY = "docvault.session";
-export const THEME_KEY = "docvault.theme";
 /** Single canonical id for the local/demo vault owner (was inconsistently "local-user"). */
 export const LOCAL_USER_ID = "demo-user";

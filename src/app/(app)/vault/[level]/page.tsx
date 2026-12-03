@@ -82,7 +82,7 @@ function LevelChecklist({ level, docs }: { level: Level; docs: DocRecord[] }) {
             <li key={slot.label} className="card-avoid-break flex items-center justify-between gap-3 rounded-md border border-border/60 px-3 py-2 text-sm">
               <span className="flex items-center gap-2.5">
                 {doc ? (
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                 ) : (
                   <Circle className="h-4 w-4 shrink-0 text-muted-foreground/50" />
                 )}

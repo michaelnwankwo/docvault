@@ -3,69 +3,40 @@
 @tailwind utilities;
 
 @layer base {
-  /* ── Theme: ICE LIGHT — toggled in Settings → Preferences ─────────── */
+  /* ── Theme: DOCvault Blue Minimalist — light-locked, no toggles ────── */
   :root {
-    --background: 216 30% 95%;
-    --foreground: 222 55% 18%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 55% 18%;
-    --primary: 224 76% 48%; /* #1D4ED8 royal cobalt */
+    color-scheme: light;
+    /* DOCvault Blue Minimalist — light is the ONLY theme */
+    --background: 210 40% 98%; /* #F8FAFC slate-ice */
+    --foreground: 222 47% 11%; /* #0F172A deep navy ink */
+    --card: 0 0% 100%; /* #FFFFFF crisp surfaces */
+    --card-foreground: 222 47% 11%;
+    --primary: 221 83% 53%; /* #2563EB royal blue */
     --primary-foreground: 0 0% 100%;
-    --secondary: 214 60% 88%;
-    --secondary-foreground: 222 55% 22%;
-    --muted: 214 50% 90%;
-    --muted-foreground: 215 28% 40%;
-    --accent: 214 90% 82%;
-    --accent-foreground: 224 76% 30%;
+    --secondary: 210 40% 96%; /* #F1F5F9 */
+    --secondary-foreground: 215 25% 32%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 28% 46%; /* #475569 */
+    --accent: 214 100% 97%; /* #EFF6FF soft blue highlight */
+    --accent-foreground: 224 76% 48%; /* #1D4ED8 deep cobalt */
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 45% 78%;
-    --input: 214 45% 72%;
-    --ring: 224 76% 48%;
-    --highlight: 214 95% 93%;
+    --border: 210 40% 91%; /* #E2E8F0 */
+    --input: 210 40% 91%;
+    --ring: 224 76% 48%; /* #1D4ED8 */
+    --highlight: 214 100% 97%; /* #EFF6FF */
     --radius: 1.25rem;
 
-    /* Frosted-glass recipe (rgb + alpha) — ice theme */
-    --glass-card: 255 255 255 / 0.55;
-    --glass-card-border: 255 255 255 / 0.85;
+    /* Frosted glass — crisp white over slate-ice */
+    --glass-card: 255 255 255 / 0.78;
+    --glass-card-border: 226 232 240 / 0.9;
     --glass-specular: 255 255 255 / 0.95;
-    --glass-tile: 255 255 255 / 0.42;
-    --glass-chrome: 255 255 255 / 0.55;
-    --glass-field: 255 255 255 / 0.65;
-    --glass-shadow: 216 30% 25% / 0.1;
+    --glass-tile: 255 255 255 / 0.55;
+    --glass-chrome: 255 255 255 / 0.66;
+    --glass-field: 255 255 255 / 0.8;
+    --glass-shadow: 215 25% 32% / 0.12;
   }
 
-  /* ── Theme: COBALT NIGHT — the default presentation ───────────────── */
-  .dark {
-    --background: 218 30% 10%;
-    --foreground: 210 25% 94%;
-    --card: 216 22% 17%;
-    --card-foreground: 210 25% 94%;
-    --primary: 224 81% 53%; /* #2563EB royal blue — luminous CTAs & active pills */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 215 18% 30%;
-    --secondary-foreground: 210 25% 92%;
-    --muted: 215 18% 22%;
-    --muted-foreground: 213 15% 72%;
-    --accent: 216 24% 30%;
-    --accent-foreground: 210 25% 92%;
-    --destructive: 0 72% 55%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 215 15% 42%;
-    --input: 215 15% 38%;
-    --ring: 224 76% 52%; /* #2563EB royal blue — key focus states */
-    --highlight: 224 76% 48%;
-    --radius: 1.25rem;
-
-    /* Frosted-glass recipe (rgb + alpha) — calm slate-navy glass */
-    --glass-card: 255 255 255 / 0.07;
-    --glass-card-border: 255 255 255 / 0.12;
-    --glass-specular: 255 255 255 / 0.22;
-    --glass-tile: 255 255 255 / 0.06;
-    --glass-chrome: 255 255 255 / 0.06;
-    --glass-field: 255 255 255 / 0.06;
-    --glass-shadow: 2 6 18 / 0.32;
-  }
 
   * {
     @apply border-border;
@@ -75,22 +46,13 @@
     @apply text-foreground antialiased;
     text-rendering: optimizeLegibility;
     background-color: hsl(var(--background));
-    /* Calm ice canvas — airy cool-neutral depth behind the frosted surfaces */
+    /* Crisp slate-ice canvas — soft royal-blue ambience */
     background-image:
-      radial-gradient(1100px 560px at 88% -8%, rgba(59, 130, 246, 0.14), transparent 62%),
-      radial-gradient(880px 520px at -8% 108%, rgba(148, 163, 204, 0.22), transparent 58%),
-      linear-gradient(180deg, #f1f4f9 0%, #e9eef6 52%, #e2e9f2 100%);
+      radial-gradient(1100px 560px at 88% -8%, rgba(37, 99, 235, 0.08), transparent 62%),
+      radial-gradient(880px 520px at -8% 108%, rgba(148, 163, 204, 0.18), transparent 58%),
+      linear-gradient(180deg, #f8fafc 0%, #f1f5f9 52%, #e8eef6 100%);
   }
 
-  .dark body {
-    background-color: hsl(var(--background));
-    /* Calm slate-navy night — restrained depth, royal blue kept for accents */
-    background-image:
-      radial-gradient(1150px 620px at 84% -10%, rgba(148, 163, 204, 0.13), transparent 60%),
-      radial-gradient(900px 520px at -10% 110%, rgba(59, 130, 246, 0.1), transparent 58%),
-      radial-gradient(620px 400px at 16% 10%, rgba(226, 232, 240, 0.05), transparent 50%),
-      linear-gradient(180deg, #0e1626 0%, #131e33 50%, #0f182b 100%);
-  }
 
   ::selection {
     background: hsl(var(--primary) / 0.25);

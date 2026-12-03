@@ -242,7 +242,7 @@ export function DocumentInspector({ docId }: { docId: string }) {
       )}
 
       {doc.needsReview && (
-        <div className="flex items-start gap-2 rounded-md border border-amber-400/50 bg-amber-100/50 px-4 py-2.5 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+        <div className="flex items-start gap-2 rounded-md border border-amber-400/50 bg-amber-100/50 px-4 py-2.5 text-sm text-amber-900">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
             <strong>Needs review</strong> — this document was filed with unverified metadata

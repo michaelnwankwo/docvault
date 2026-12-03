@@ -732,14 +732,14 @@ export function ScanStudio() {
             </CardHeader>
             <CardContent className="space-y-4">
               {dupWarning.length > 0 && (
-                <div className="rounded-md border border-amber-400/60 bg-amber-100/60 p-3 text-sm dark:bg-amber-500/10">
+                <div className="rounded-md border border-amber-400/60 bg-amber-100/60 p-3 text-sm">
                   <div className="flex items-start gap-2">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" />
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
                     <div>
-                      <p className="font-medium text-amber-900 dark:text-amber-200">
+                      <p className="font-medium text-amber-900">
                         Possible duplicate — a similar document is already in your vault
                       </p>
-                      <ul className="mt-1 list-inside list-disc text-xs text-amber-900/80 dark:text-amber-200/80">
+                      <ul className="mt-1 list-inside list-disc text-xs text-amber-900/80">
                         {dupWarning.slice(0, 3).map((d) => (
                           <li key={d.id}>
                             <Link href={`/document/${d.id}`} className="underline underline-offset-2">

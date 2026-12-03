@@ -48,7 +48,7 @@ GEMINI_MODEL=gemini-2.0-flash
 | Auth | Supabase Magic Link (when configured) + local demo session + 4-digit PIN gate |
 
 ## Routes
-`/` landing · `/login` auth + demo mode · `/dashboard` KPI strip + level timeline + search · `/vault/[level]` drill-down · `/scan` scan studio · `/document/[id]` inspector · `/bundles` clearance bundle builder · `/settings` profile/security/NDPR + hidden dark-mode toggle + demo controls · `/api/ocr-tag` · `/api/health`
+`/` landing · `/login` auth + demo mode · `/dashboard` KPI strip + level timeline + search · `/vault/[level]` drill-down · `/scan` scan studio · `/document/[id]` inspector · `/bundles` clearance bundle builder · `/settings` profile/security/NDPR + demo controls · `/api/ocr-tag` · `/api/health`
 
 ## Scripts
 ```bash

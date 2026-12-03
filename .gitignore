@@ -8,3 +8,11 @@ build/
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# Netlify / host artifacts
+.netlify/
+.vercel/
+
+# Logs
+*.log
+npm-debug.log*
