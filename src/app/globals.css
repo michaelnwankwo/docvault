@@ -41,8 +41,8 @@
     --foreground: 210 25% 94%;
     --card: 216 22% 17%;
     --card-foreground: 210 25% 94%;
-    --primary: 0 0% 100%; /* crisp white pills */
-    --primary-foreground: 224 76% 46%; /* #1D4ED8 royal cobalt text */
+    --primary: 224 81% 53%; /* #2563EB royal blue — luminous CTAs & active pills */
+    --primary-foreground: 0 0% 100%;
     --secondary: 215 18% 30%;
     --secondary-foreground: 210 25% 92%;
     --muted: 215 18% 22%;
@@ -139,12 +139,22 @@
     border-color: rgb(var(--glass-card-border));
   }
 
-  /* High-contrast solid pill for active nav / tabs / primary toggles */
+  /* Luminous royal-blue glass — primary CTAs and active pills */
+  .glassy {
+    border: 1px solid rgb(var(--glass-specular));
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(12px) saturate(1.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  }
+
   .pill-active {
-    background-color: hsl(var(--primary));
+    background-color: hsl(var(--primary) / 0.85);
     color: hsl(var(--primary-foreground));
+    border: 1px solid rgb(var(--glass-specular));
     border-radius: 9999px;
-    box-shadow: 0 4px 14px rgb(var(--glass-shadow));
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px) saturate(1.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
   }
 
   .focus-ring {

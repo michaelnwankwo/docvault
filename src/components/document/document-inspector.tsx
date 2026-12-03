@@ -436,7 +436,7 @@ export function DocumentInspector({ docId }: { docId: string }) {
                   ].map(([k, v]) => (
                     <div key={k} className="flex justify-between gap-4">
                       <dt className="text-muted-foreground">{k}</dt>
-                      <dd className="text-right font-medium">{v}</dd>
+                      <dd className="min-w-0 break-words text-right font-medium">{v}</dd>
                     </div>
                   ))}
                 </dl>

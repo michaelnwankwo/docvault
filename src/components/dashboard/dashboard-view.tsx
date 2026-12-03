@@ -75,10 +75,10 @@ function LevelCard({ level }: { level: Level }) {
         <CardContent className="p-4">
           <div className="flex items-center justify-between">
             <div className="text-sm font-semibold">{meta.short === "General" ? "General" : meta.short}</div>
-            <Badge variant={ready ? "success" : "warning"}>{ready ? "Ready" : `${satisfied}/${checklist.length}`}</Badge>
+            <Badge variant={ready ? "success" : "warning"}>{ready ? "Ready" : `${satisfied} of ${checklist.length}`}</Badge>
           </div>
           <div className="mt-3 flex items-end gap-1.5">
-            <span className="text-2xl font-bold leading-none">{bucket?.total ?? 0}</span>
+            <span className="text-2xl font-bold leading-none tabular-nums">{bucket?.total ?? 0}</span>
             <span className="pb-0.5 text-xs text-muted-foreground">docs</span>
           </div>
           <div className="mt-3 space-y-1">
@@ -87,12 +87,12 @@ function LevelCard({ level }: { level: Level }) {
               return (
                 <div key={cat} className="flex items-center justify-between text-[11px]">
                   <span className="text-muted-foreground">{CATEGORY_META[cat].emoji} {CATEGORY_META[cat].label.split(" ")[0]}</span>
-                  <span className={cn("font-medium", count > 0 ? "text-foreground" : "text-muted-foreground/50")}>{count}</span>
+                  <span className={cn("font-medium tabular-nums", count > 0 ? "text-foreground" : "text-muted-foreground/50")}>{count}</span>
                 </div>
               );
             })}
           </div>
-          <div className="mt-3 flex items-center justify-end text-[11px] font-medium text-primary">
+          <div className="mt-3 flex items-center justify-end whitespace-nowrap text-[11px] font-medium text-primary">
             Open level <ArrowRight className="ml-1 h-3 w-3" />
           </div>
         </CardContent>

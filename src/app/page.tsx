@@ -57,7 +57,7 @@ export default function LandingPage() {
         </div>
         <Link
           href="/login"
-              className="focus-ring inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow hover:bg-primary/90"
+              className="focus-ring glassy inline-flex items-center gap-2 rounded-full bg-primary/85 px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary"
         >
           Enter Vault
           <ArrowRight className="h-4 w-4" />
@@ -85,7 +85,7 @@ export default function LandingPage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/login"
-              className="focus-ring inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-medium text-primary-foreground shadow hover:bg-primary/90"
+              className="focus-ring glassy inline-flex items-center gap-2 rounded-full bg-primary/85 px-6 py-3 text-base font-medium text-primary-foreground hover:bg-primary"
             >
               Enter Vault / Sign In
               <ArrowRight className="h-4 w-4" />
