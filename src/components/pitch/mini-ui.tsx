@@ -484,3 +484,237 @@ export function CoverSheetPreview() {
     </div>
   );
 }
+
+/* ── 5 · Queue vs Vault — clearance-time comparison ──────────────────── */
+
+const QUEUE_STEPS: { label: string; mins: number }[] = [
+  { label: "Queue — departmental office", mins: 45 },
+  { label: "Hunt the file in the cabinet", mins: 30 },
+  { label: "Queue — bursary window", mins: 35 },
+  { label: "Photocopy & re-queue", mins: 20 },
+  { label: "Queue — HOD signature", mins: 30 },
+];
+
+const VAULT_STEPS: { label: string; mins: number }[] = [
+  { label: "Open your level vault", mins: 1 },
+  { label: "Select clearance docs", mins: 1 },
+  { label: "Tap Clearance Bundle", mins: 1 },
+  { label: "Print or share the PDF", mins: 1 },
+];
+
+export function QueueChaosCompare() {
+  const [run, setRun] = React.useState(0);
+  const max = 45;
+
+  return (
+    <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,23,42,0.12)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] px-4 py-3">
+        <div className="text-sm font-semibold text-[#0F172A]">
+          Clearance stopwatch — where the morning goes
+        </div>
+        <button
+          type="button"
+          onClick={() => setRun((k) => k + 1)}
+          className="rounded-full border border-[#2563EB]/30 bg-[#EFF6FF] px-2.5 py-1 text-[10px] font-semibold text-[#1D4ED8] transition-colors hover:bg-[#2563EB]/15"
+        >
+          ↻ Replay bars
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 p-4 lg:grid-cols-2">
+        {/* the old way — queue grind */}
+        <div className="rounded-2xl border border-[#D97706]/25 bg-[#FFFBEB] p-4">
+          <div className="flex items-start justify-between gap-2">
+            <span className="rounded-full bg-[#D97706] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+              The old way
+            </span>
+            <div className="text-right">
+              <div className="text-2xl font-bold text-[#D97706]">
+                <AnimatedNumber key={`qtot-${run}`} value={160} suffix=" min" />
+              </div>
+              <div className="text-[10px] text-[#92400E]">≈ 2 hrs 40 min · five queues</div>
+            </div>
+          </div>
+          <ul className="mt-3 space-y-2">
+            {QUEUE_STEPS.map((step, i) => (
+              <li key={step.label}>
+                <div className="flex items-baseline justify-between gap-2 text-[11px]">
+                  <span className="font-semibold text-[#78350F]">{step.label}</span>
+                  <span className="tabular-nums text-[#B45309]">{step.mins} min</span>
+                </div>
+                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#FDE68A]/70">
+                  <div
+                    key={`q-${run}-${i}`}
+                    className="dv-bar h-full rounded-full bg-[#D97706]"
+                    style={{ width: `${Math.max(8, (step.mins / max) * 100)}%`, animationDelay: `${i * 90}ms` }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* the DOCvault way — minutes, not mornings */}
+        <div className="rounded-2xl border border-[#059669]/25 bg-[#ECFDF5] p-4">
+          <div className="flex items-start justify-between gap-2">
+            <span className="rounded-full bg-[#059669] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+              The DOCvault way
+            </span>
+            <div className="text-right">
+              <div className="text-2xl font-bold text-[#059669]">
+                <AnimatedNumber key={`vtot-${run}`} value={4} suffix=" min" />
+              </div>
+              <div className="text-[10px] text-[#065F46]">start → shareable PDF</div>
+            </div>
+          </div>
+          <ul className="mt-3 space-y-2">
+            {VAULT_STEPS.map((step, i) => (
+              <li key={step.label}>
+                <div className="flex items-baseline justify-between gap-2 text-[11px]">
+                  <span className="font-semibold text-[#064E3B]">{step.label}</span>
+                  <span className="tabular-nums text-[#047857]">{step.mins} min</span>
+                </div>
+                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#A7F3D0]/70">
+                  <div
+                    key={`v-${run}-${i}`}
+                    className="dv-bar h-full rounded-full bg-[#059669]"
+                    style={{ width: `${Math.max(8, (step.mins / max) * 100)}%`, animationDelay: `${200 + i * 90}ms` }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-center text-[11px] font-semibold text-[#334155]">
+        <span className="text-[#059669]">≈ 40× faster</span> — the Clearance Bundle is ready before the first queue even moves.
+      </div>
+    </div>
+  );
+}
+
+/* ── 6 · Slip rescue & physical-file tracing flow ───────────────────── */
+
+const SHELF_ROWS = [
+  { shelf: "Top shelf", item: "Blue Lever-Arch File", pinned: true },
+  { shelf: "Middle shelf", item: "Green Plastic Folder", pinned: false },
+  { shelf: "Bottom shelf", item: "Brown Box Files", pinned: false },
+];
+
+export function ReceiptRescueFlow() {
+  const [run, setRun] = React.useState(0);
+
+  return (
+    <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,23,42,0.12)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] px-4 py-3">
+        <div className="text-sm font-semibold text-[#0F172A]">
+          Slip → clean copy → pinned file · the 15-second rescue
+        </div>
+        <button
+          type="button"
+          onClick={() => setRun((k) => k + 1)}
+          className="rounded-full border border-[#2563EB]/30 bg-[#EFF6FF] px-2.5 py-1 text-[10px] font-semibold text-[#1D4ED8] transition-colors hover:bg-[#2563EB]/15"
+        >
+          ↻ Replay rescue
+        </button>
+      </div>
+
+      <div key={`flow-${run}`} className="grid grid-cols-1 gap-2.5 p-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
+        {/* 1 · faded thermal slip */}
+        <div className="dv-run rounded-2xl border border-[#D97706]/25 bg-[#FFFBEB] p-3">
+          <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#B45309]">1 · Found</div>
+          <div className="mt-2">
+            <ReceiptDoc faded />
+          </div>
+          <div className="mt-2 rounded-full bg-[#D97706]/15 px-2.5 py-1 text-center text-[10px] font-semibold text-[#B45309]">
+            Faded thermal · 48% legible
+          </div>
+        </div>
+
+        {/* connector */}
+        <div className="flex items-center justify-center">
+          <div className="dv-pulse flex items-center gap-1 rounded-full bg-[#0284C7] px-3 py-1.5 text-[10px] font-bold text-white">
+            Snap &amp; Clean <span aria-hidden>➜</span>
+          </div>
+        </div>
+
+        {/* 2 · restored digital copy */}
+        <div className="dv-run rounded-2xl border border-[#0284C7]/25 bg-[#F0F9FF] p-3" style={{ animationDelay: "120ms" }}>
+          <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#0369A1]">2 · Restored</div>
+          <div className="mt-2 rounded-md grad-ring p-1">
+            <ReceiptDoc />
+          </div>
+          <div className="mt-2 rounded-full bg-[#0284C7]/12 px-2.5 py-1 text-center text-[10px] font-semibold text-[#0369A1]">
+            Clean copy · hash-verified
+          </div>
+          <div className="dv-shimmer mt-1.5 h-1 rounded-full bg-[#0284C7]" />
+        </div>
+
+        {/* connector */}
+        <div className="flex items-center justify-center">
+          <div className="dv-pulse flex items-center gap-1 rounded-full bg-[#059669] px-3 py-1.5 text-[10px] font-bold text-white">
+            Pin it <span aria-hidden>➜</span>
+          </div>
+        </div>
+
+        {/* 3 · pinned physical location */}
+        <div className="dv-run rounded-2xl border border-[#059669]/25 bg-[#ECFDF5] p-3" style={{ animationDelay: "240ms" }}>
+          <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#047857]">3 · Traced</div>
+          <div className="mt-2 space-y-1.5">
+            {SHELF_ROWS.map((row) => (
+              <div
+                key={row.shelf}
+                className={cn(
+                  "flex items-center gap-2 rounded-lg border px-2.5 py-2 transition-colors",
+                  row.pinned
+                    ? "border-[#059669] bg-white shadow-sm"
+                    : "border-[#E2E8F0] bg-white/60"
+                )}
+              >
+                <span className="text-[9px] font-bold uppercase tracking-wide text-[#94A3B8]">{row.shelf}</span>
+                <span className="flex-1 truncate text-[10px] font-semibold text-[#334155]">{row.item}</span>
+                {row.pinned ? (
+                  <span className="rounded-full bg-[#059669] px-1.5 py-0.5 text-[8px] font-bold text-white">📍 PINNED</span>
+                ) : (
+                  <span className="rounded-full border border-[#E2E8F0] px-1.5 py-0.5 text-[8px] font-semibold text-[#94A3B8]">empty</span>
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="mt-2 rounded-full bg-[#059669]/15 px-2.5 py-1 text-center text-[10px] font-semibold text-[#047857]">
+            Lookup: found in 12 sec
+          </div>
+        </div>
+      </div>
+
+      {/* contrast strip — search time */}
+      <div className="border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div>
+            <div className="flex items-baseline justify-between text-[11px]">
+              <span className="font-semibold text-[#78350F]">Searching by hand</span>
+              <span className="font-bold tabular-nums text-[#D97706]">
+                <AnimatedNumber key={`hand-${run}`} value={25} suffix=" min" />
+              </span>
+            </div>
+            <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#FDE68A]/70">
+              <div key={`hb-${run}`} className="dv-bar h-full rounded-full bg-[#D97706]" style={{ width: "100%" }} />
+            </div>
+          </div>
+          <div>
+            <div className="flex items-baseline justify-between text-[11px]">
+              <span className="font-semibold text-[#064E3B]">DOCvault lookup</span>
+              <span className="font-bold tabular-nums text-[#059669]">
+                <AnimatedNumber key={`fast-${run}`} value={12} suffix=" sec" />
+              </span>
+            </div>
+            <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#A7F3D0]/70">
+              <div key={`fb-${run}`} className="dv-bar h-full rounded-full bg-[#059669]" style={{ width: "8%" }} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

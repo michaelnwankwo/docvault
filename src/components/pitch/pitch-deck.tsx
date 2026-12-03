@@ -49,11 +49,12 @@ const REVEAL_CSS = `
     animation: dv-shine 2.4s linear infinite;
   }
   @keyframes dv-shine { from { background-position: 220% 0; } to { background-position: -220% 0; } }
+  .dv-bar { transform-origin: left center; animation: dv-fill .8s cubic-bezier(.2,.7,.2,1) both; }
   @media (prefers-reduced-motion: reduce) {
     [data-anim="on"] .dv-r, [data-anim="on"] [data-in] .dv-r {
       opacity: 1 !important; transform: none !important; transition: none !important;
     }
-    .dv-run, .dv-float, .dv-pulse, .dv-shimmer { animation: none !important; }
+    .dv-run, .dv-float, .dv-pulse, .dv-shimmer, .dv-bar { animation: none !important; }
     .dv-timer { animation: none !important; transform: scaleX(1); }
   }
 `;
@@ -70,6 +71,8 @@ export function PitchDeck() {
   activeRef.current = active;
   const remainingRef = React.useRef(AUTO_MS);
   const startedAtRef = React.useRef(0);
+  /* Marks a manual nav/reset so the timer teardown never banks stale remainder. */
+  const manualRef = React.useRef(false);
   const timeoutRef = React.useRef<number | null>(null);
   const reduceRef = React.useRef(false);
 
@@ -83,6 +86,7 @@ export function PitchDeck() {
   }, []);
 
   const resetTimer = React.useCallback(() => {
+    manualRef.current = true;
     remainingRef.current = AUTO_MS;
     setTimerKey((k) => k + 1);
   }, []);
@@ -108,6 +112,22 @@ export function PitchDeck() {
 
   /* 4-second auto-advance with pause/resume (hover or manual toggle). */
   React.useEffect(() => {
+    /* Retire any pending timer FIRST. Without this, a manual navigation or
+       hover change re-armed a second timeout next to the stale one, causing
+       double/erratic advances (the reliability bug). */
+    if (timeoutRef.current !== null) {
+      if (autoOn && hover && !manualRef.current) {
+        /* Pause only: bank the untouched remainder for a smooth resume. */
+        remainingRef.current = Math.max(
+          300,
+          remainingRef.current - (Date.now() - startedAtRef.current)
+        );
+      }
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+    manualRef.current = false;
+
     const canRun = autoOn && !hover && active < SLIDES.length - 1;
     if (canRun) {
       startedAtRef.current = Date.now();
@@ -118,18 +138,8 @@ export function PitchDeck() {
         setDir(1);
         setActive((a) => (a < SLIDES.length - 1 ? a + 1 : a));
       }, remainingRef.current);
-    } else {
-      if (timeoutRef.current !== null) {
-        if (autoOn && hover) {
-          remainingRef.current = Math.max(
-            300,
-            remainingRef.current - (Date.now() - startedAtRef.current)
-          );
-        }
-        window.clearTimeout(timeoutRef.current);
-        timeoutRef.current = null;
-      }
-      if (!autoOn) remainingRef.current = AUTO_MS;
+    } else if (!autoOn) {
+      remainingRef.current = AUTO_MS;
     }
   }, [autoOn, hover, active, timerKey]);
 

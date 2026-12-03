@@ -23,7 +23,9 @@ import {
   CoverSheetPreview,
   LevelTimelineKpi,
   LocationTrackerCard,
+  QueueChaosCompare,
   ReceiptCleanSlider,
+  ReceiptRescueFlow,
 } from "./mini-ui";
 
 /* ── shared building blocks ────────────────────────────────────────── */
@@ -189,6 +191,38 @@ const Slide02 = () => (
           <div className="mt-1 text-xs text-[#475569]">{k.l}</div>
         </div>
       ))}
+    </div>
+  </div>
+);
+
+/* ── Problem → Fix 01 · clearance queues ────────────────────────────── */
+
+const SlideFixQueues = () => (
+  <div>
+    <ToneBlob tone="emerald" />
+    <Kicker tone="emerald">Campus Fix 01 · Clearance Queues</Kicker>
+    <Title>
+      Too long queues &amp; clearance chaos?{" "}
+      <span className="text-[#059669]">→ We have a fix.</span>
+    </Title>
+    <div {...r(2)} className="mt-7">
+      <QueueChaosCompare />
+    </div>
+  </div>
+);
+
+/* ── Problem → Fix 02 · faded slips & misplaced paper ───────────────── */
+
+const SlideFixReceipts = () => (
+  <div>
+    <ToneBlob tone="cyan" />
+    <Kicker tone="cyan">Campus Fix 02 · Slips &amp; Paper Files</Kicker>
+    <Title>
+      Faded receipts &amp; misplaced physical files?{" "}
+      <span className="text-[#059669]">→ We have a fix.</span>
+    </Title>
+    <div {...r(2)} className="mt-6">
+      <ReceiptRescueFlow />
     </div>
   </div>
 );
@@ -375,60 +409,6 @@ const Slide08 = () => (
   </div>
 );
 
-const Slide09 = () => (
-  <div>
-    <ToneBlob tone="amber" />
-    <Kicker tone="amber">Business Model</Kicker>
-    <Title>B2C wedge → institutional B2B.</Title>
-    <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
-      {[
-        {
-          tag: "Free Tier",
-          price: "₦0",
-          lines: ["Core scan", "Level vault", "Physical location tracking"],
-          hi: false,
-        },
-        {
-          tag: "Grad Kit / Student Pro",
-          price: "₦1,500–₦2,500",
-          lines: ["Unlimited clearance bundles", "Verified share links"],
-          hi: true,
-        },
-        {
-          tag: "Departmental B2B",
-          price: "₦250 / graduand",
-          lines: ["Digital Clearance Station per faculty", "~₦375k per faculty, per session"],
-          hi: false,
-        },
-      ].map((tier, i) => (
-        <div key={tier.tag} {...r(2 + i)}>
-          <div
-            className={`h-full rounded-2xl border bg-white p-6 shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,23,42,0.12)] ${
-              tier.hi ? "border-2 border-[#2563EB]" : "border border-[#E2E8F0]"
-            }`}
-          >
-            {tier.hi && (
-              <div className="mb-2 inline-flex rounded-full bg-[#2563EB] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
-                Student favourite
-              </div>
-            )}
-            <div className="text-sm font-semibold text-[#475569]">{tier.tag}</div>
-            <div className="mt-1 text-2xl font-bold text-[#0F172A]">{tier.price}</div>
-            <ul className="mt-3 space-y-1.5">
-              {tier.lines.map((l) => (
-                <li key={l} className="flex items-start gap-2 text-xs text-[#334155]">
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2563EB]" strokeWidth={2.5} />
-                  {l}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-);
-
 const Slide10 = () => (
   <div>
     <ToneBlob tone="cyan" />
@@ -497,13 +477,14 @@ const Slide11 = () => (
 export const SLIDES: { id: string; node: React.ReactNode }[] = [
   { id: "title", node: <Slide01 /> },
   { id: "hook", node: <Slide02 /> },
+  { id: "fix-queues", node: <SlideFixQueues /> },
+  { id: "fix-receipts", node: <SlideFixReceipts /> },
   { id: "problem", node: <Slide03 /> },
   { id: "solution", node: <Slide04 /> },
   { id: "pipeline", node: <Slide05 /> },
   { id: "spotlight", node: <Slide06 /> },
   { id: "engineering", node: <Slide07 /> },
   { id: "mvp", node: <Slide08 /> },
-  { id: "business", node: <Slide09 /> },
   { id: "gtm", node: <Slide10 /> },
   { id: "close", node: <Slide11 /> },
 ];
