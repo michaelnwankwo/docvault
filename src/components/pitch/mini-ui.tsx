@@ -64,6 +64,24 @@ export function AnimatedNumber({
   );
 }
 
+/* ── Live-app window frame (reads as a real product screenshot) ────── */
+
+export function AppFrame({ children, label }: { children: React.ReactNode; label?: string }) {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,23,42,0.12)]">
+      <div className="flex items-center gap-1.5 border-b border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#F87171]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#FBBF24]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#34D399]" />
+        <div className="ml-2 flex-1 truncate rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-center text-[10px] font-medium text-[#475569]">
+          docvaultng.netlify.app{label ?? ""}
+        </div>
+      </div>
+      <div className="p-3">{children}</div>
+    </div>
+  );
+}
+
 /* ── 1 · Level Timeline & KPI Mini-Dashboard ────────────────────────── */
 
 const SEED: { key: Level; docs: number; pct: number; bars: Record<Category, number> }[] = [
@@ -80,7 +98,7 @@ export function LevelTimelineKpi() {
   const cur = SEED[sel];
 
   return (
-    <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+    <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,23,42,0.12)]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-sm font-semibold text-[#0F172A]">Level Vault — 100L → 500L + General</div>
         <div className="rounded-full bg-[#EFF6FF] px-2.5 py-1 text-[11px] font-semibold text-[#1D4ED8]">
@@ -129,7 +147,7 @@ export function LevelTimelineKpi() {
         </div>
         <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
           <div
-            className="h-full rounded-full bg-[#2563EB] transition-[width] duration-500 ease-out"
+            className="dv-shimmer h-full rounded-full bg-[#2563EB] transition-[width] duration-500 ease-out"
             style={{ width: `${cur.pct}%` }}
           />
         </div>
@@ -208,16 +226,25 @@ export function ReceiptCleanSlider() {
   const [pos, setPos] = React.useState(55);
 
   return (
-    <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+    <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,23,42,0.12)]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-sm font-semibold text-[#0F172A]">Snap &amp; Clean — drag to reveal</div>
         <div className="flex gap-1.5">
-          <span className="rounded-full bg-[#EFF6FF] px-2.5 py-1 text-[10px] font-semibold text-[#1D4ED8]">
-            AFTER · CLEAN COPY
-          </span>
-          <span className="rounded-full bg-[#F1F5F9] px-2.5 py-1 text-[10px] font-semibold text-[#475569]">
-            BEFORE · FADED THERMAL
-          </span>
+          {([["Before", 0], ["Wipe", 55], ["After", 100]] as const).map(([label, v]) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => setPos(v)}
+              className={cn(
+                "rounded-full border px-2.5 py-1 text-[10px] font-semibold transition-colors",
+                (pos <= 15 ? 0 : pos >= 85 ? 100 : 55) === v
+                  ? "border-[#0284C7] bg-[#0284C7] text-white"
+                  : "border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0284C7]/50 hover:text-[#0284C7]"
+              )}
+            >
+              {label === "Wipe" ? "Wipe ⋅ drag" : label}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -260,11 +287,17 @@ export function ReceiptCleanSlider() {
 
 /* ── 3 · Physical File Location Tracker Card ───────────────────────── */
 
+const LOCATIONS = [
+  "Blue Lever-Arch File — Wardrobe Top Shelf",
+  "Green Plastic Folder — Hostel Locker",
+];
+
 export function LocationTrackerCard() {
   const [run, setRun] = React.useState(0);
+  const [loc, setLoc] = React.useState(0);
 
   return (
-    <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+    <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,23,42,0.12)]">
       <div className="flex items-center gap-2">
         <div className="flex flex-1 items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5">
           <svg aria-hidden className="h-4 w-4 text-[#475569]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -311,10 +344,29 @@ export function LocationTrackerCard() {
           <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#1D4ED8]">
             📍 Physical location — pinned
           </div>
-          <div className="mt-1.5 text-sm font-bold text-[#0F172A]">
-            Blue Lever-Arch File — Wardrobe Top Shelf
+          <div className="mt-1.5 text-sm font-bold text-[#0F172A]">{LOCATIONS[loc]}</div>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {LOCATIONS.map((l, i) => (
+              <button
+                key={l}
+                type="button"
+                onClick={() => {
+                  setLoc(i);
+                  setRun((k) => k + 1);
+                }}
+                className={cn(
+                  "rounded-full border px-2.5 py-1 text-[10px] font-semibold transition-colors",
+                  i === loc
+                    ? "border-[#2563EB] bg-[#2563EB] text-white"
+                    : "border-[#2563EB]/30 bg-white text-[#1D4ED8] hover:bg-[#2563EB]/10"
+                )}
+              >
+                {i === loc ? "✓ " : "Re-pin → "}
+                {l.split(" — ")[0]}
+              </button>
+            ))}
           </div>
-          <div className="mt-1 text-xs text-[#475569]">
+          <div className="mt-1.5 text-xs text-[#475569]">
             Misplaced the paper original? Search once — see exactly where it lives.
           </div>
         </div>
@@ -341,7 +393,7 @@ export function CoverSheetPreview() {
   const on = checked.filter(Boolean).length;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+    <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,23,42,0.12)]">
       <div className="flex items-center justify-between bg-[#0F172A] px-4 py-3">
         <div className="text-xs font-bold tracking-[0.22em] text-white">DOCVAULT</div>
         <div className="text-[9px] font-semibold tracking-[0.16em] text-white/70">
@@ -369,8 +421,26 @@ export function CoverSheetPreview() {
       </div>
 
       <div className="px-4 py-3">
-        <div className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#475569]">
-          Indexed documents — tap to toggle
+        <div className="flex items-center justify-between gap-2">
+          <div className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#475569]">
+            Indexed documents — tap to toggle
+          </div>
+          <div className="flex gap-1">
+            <button
+              type="button"
+              onClick={() => setChecked(INDEX_ROWS.map(() => true))}
+              className="rounded-full border border-[#E2E8F0] px-2 py-0.5 text-[9px] font-semibold text-[#475569] transition-colors hover:border-[#2563EB]/40 hover:text-[#2563EB]"
+            >
+              Select all
+            </button>
+            <button
+              type="button"
+              onClick={() => setChecked(INDEX_ROWS.map(() => false))}
+              className="rounded-full border border-[#E2E8F0] px-2 py-0.5 text-[9px] font-semibold text-[#475569] transition-colors hover:border-[#D97706]/40 hover:text-[#D97706]"
+            >
+              Clear
+            </button>
+          </div>
         </div>
         <ul className="mt-2 space-y-1">
           {INDEX_ROWS.map((row, i) => (

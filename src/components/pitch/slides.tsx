@@ -19,6 +19,7 @@ import {
 import { PitchNavContext } from "./pitch-nav";
 import {
   AnimatedNumber,
+  AppFrame,
   CoverSheetPreview,
   LevelTimelineKpi,
   LocationTrackerCard,
@@ -31,10 +32,34 @@ function r(i: number) {
   return { className: "dv-r", style: { "--i": i } as React.CSSProperties };
 }
 
-function Kicker({ children }: { children: React.ReactNode }) {
+type Tone = "blue" | "indigo" | "emerald" | "amber" | "cyan";
+
+const TONE: Record<Tone, { fg: string; bg: string; bd: string; glow: string }> = {
+  blue: { fg: "#2563EB", bg: "#EFF6FF", bd: "rgba(37,99,235,0.25)", glow: "rgba(37,99,235,0.16)" },
+  indigo: { fg: "#4F46E5", bg: "#EEF2FF", bd: "rgba(79,70,229,0.25)", glow: "rgba(79,70,229,0.15)" },
+  emerald: { fg: "#059669", bg: "#ECFDF5", bd: "rgba(5,150,105,0.25)", glow: "rgba(5,150,105,0.15)" },
+  amber: { fg: "#D97706", bg: "#FFFBEB", bd: "rgba(217,119,6,0.25)", glow: "rgba(217,119,6,0.16)" },
+  cyan: { fg: "#0284C7", bg: "#F0F9FF", bd: "rgba(2,132,199,0.25)", glow: "rgba(2,132,199,0.16)" },
+};
+
+function ToneBlob({ tone }: { tone: Tone }) {
+  return (
+    <div
+      aria-hidden
+      className="dv-float pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full blur-3xl"
+      style={{ background: TONE[tone].glow }}
+    />
+  );
+}
+
+function Kicker({ children, tone = "blue" }: { children: React.ReactNode; tone?: Tone }) {
+  const t = TONE[tone];
   return (
     <div {...r(0)}>
-      <span className="inline-flex items-center rounded-full border border-[#2563EB]/20 bg-[#EFF6FF] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#2563EB]">
+      <span
+        className="inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em]"
+        style={{ color: t.fg, background: t.bg, borderColor: t.bd }}
+      >
         {children}
       </span>
     </div>
@@ -64,7 +89,7 @@ function Bullets({ items, start = 2 }: { items: React.ReactNode[]; start?: numbe
 
 function Panel({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)] sm:p-6 ${className}`}>
+    <div className={`grad-ring rounded-2xl bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,23,42,0.12)] sm:p-6 ${className}`}>
       {children}
     </div>
   );
@@ -105,6 +130,7 @@ const Slide01 = () => {
   const nav = React.useContext(PitchNavContext);
   return (
     <div className="text-center">
+      <ToneBlob tone="blue" />
       <div {...r(0)} className="flex justify-center">
         <span className="inline-flex items-center rounded-full border border-[#2563EB]/20 bg-[#EFF6FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563EB]">
           Investor &amp; Judge Pitch · 2026
@@ -123,7 +149,7 @@ const Slide01 = () => {
         <Cta
           onClick={() => {
             nav.toggleFs();
-            nav.go(1);
+            nav.go(1, 1);
           }}
         >
           Start Presentation <ArrowRight className="h-4 w-4" />
@@ -141,7 +167,8 @@ const Slide01 = () => {
 
 const Slide02 = () => (
   <div>
-    <Kicker>The Hook</Kicker>
+    <ToneBlob tone="amber" />
+    <Kicker tone="amber">The Hook</Kicker>
     <Title>Clearance week.<br />The misplaced-file panic is real.</Title>
     <Bullets
       items={[
@@ -157,7 +184,7 @@ const Slide02 = () => (
         { v: <AnimatedNumber value={20000} prefix="₦" suffix="+" />, l: "lost to replacements & reprints" },
         { v: <AnimatedNumber value={3} suffix=" wks" />, l: "of clearance delay, typically" },
       ].map((k, i) => (
-        <div key={i} className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+        <div key={i} className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,23,42,0.12)]">
           <div className="text-3xl font-bold text-[#2563EB] sm:text-4xl">{k.v}</div>
           <div className="mt-1 text-xs text-[#475569]">{k.l}</div>
         </div>
@@ -168,7 +195,8 @@ const Slide02 = () => (
 
 const Slide03 = () => (
   <div>
-    <Kicker>Why Current Tools Fail</Kicker>
+    <ToneBlob tone="indigo" />
+    <Kicker tone="indigo">Why Current Tools Fail</Kicker>
     <Title>Two tools. Neither built for a student&apos;s file.</Title>
     <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
       <div {...r(2)}>
@@ -224,7 +252,8 @@ const Slide03 = () => (
 
 const Slide04 = () => (
   <div>
-    <Kicker>The Solution</Kicker>
+    <ToneBlob tone="emerald" />
+    <Kicker tone="emerald">The Solution</Kicker>
     <Title>Two-way academic control.</Title>
     <Bullets
       items={[
@@ -234,14 +263,17 @@ const Slide04 = () => (
       ]}
     />
     <div {...r(5)} className="mt-8">
-      <LevelTimelineKpi />
+      <AppFrame label="/dashboard">
+        <LevelTimelineKpi />
+      </AppFrame>
     </div>
   </div>
 );
 
 const Slide05 = () => (
   <div>
-    <Kicker>The Product Pipeline</Kicker>
+    <ToneBlob tone="cyan" />
+    <Kicker tone="cyan">The Product Pipeline</Kicker>
     <Title>Snap to clearance in four steps.</Title>
     <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {[
@@ -260,14 +292,17 @@ const Slide05 = () => (
       ))}
     </div>
     <div {...r(6)} className="mt-6">
-      <ReceiptCleanSlider />
+      <AppFrame label="/scan">
+        <ReceiptCleanSlider />
+      </AppFrame>
     </div>
   </div>
 );
 
 const Slide06 = () => (
   <div>
-    <Kicker>Spotlight Feature</Kicker>
+    <ToneBlob tone="blue" />
+    <Kicker tone="blue">Spotlight Feature</Kicker>
     <Title>Physical File Location Tracker.</Title>
     <div className="mt-7 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
       <div>
@@ -280,7 +315,9 @@ const Slide06 = () => (
         />
       </div>
       <div {...r(5)}>
-        <LocationTrackerCard />
+        <AppFrame label="/vault/200L">
+          <LocationTrackerCard />
+        </AppFrame>
       </div>
     </div>
   </div>
@@ -288,7 +325,8 @@ const Slide06 = () => (
 
 const Slide07 = () => (
   <div>
-    <Kicker>Engineering</Kicker>
+    <ToneBlob tone="indigo" />
+    <Kicker tone="indigo">Engineering</Kicker>
     <Title>Nigerian-first engineering &amp; security.</Title>
     <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
       {[
@@ -310,7 +348,8 @@ const Slide07 = () => (
 
 const Slide08 = () => (
   <div>
-    <Kicker>Live MVP &amp; Validation</Kicker>
+    <ToneBlob tone="emerald" />
+    <Kicker tone="emerald">Live MVP &amp; Validation</Kicker>
     <Title>Working production build — not a mockup.</Title>
     <div className="mt-7 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
       <div>
@@ -328,7 +367,9 @@ const Slide08 = () => (
         </div>
       </div>
       <div {...r(5)}>
-        <CoverSheetPreview />
+        <AppFrame label="/bundles">
+          <CoverSheetPreview />
+        </AppFrame>
       </div>
     </div>
   </div>
@@ -336,7 +377,8 @@ const Slide08 = () => (
 
 const Slide09 = () => (
   <div>
-    <Kicker>Business Model</Kicker>
+    <ToneBlob tone="amber" />
+    <Kicker tone="amber">Business Model</Kicker>
     <Title>B2C wedge → institutional B2B.</Title>
     <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
       {[
@@ -361,7 +403,7 @@ const Slide09 = () => (
       ].map((tier, i) => (
         <div key={tier.tag} {...r(2 + i)}>
           <div
-            className={`h-full rounded-2xl border bg-white p-6 shadow-[0_8px_24px_rgba(15,23,42,0.06)] ${
+            className={`h-full rounded-2xl border bg-white p-6 shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,23,42,0.12)] ${
               tier.hi ? "border-2 border-[#2563EB]" : "border border-[#E2E8F0]"
             }`}
           >
@@ -389,7 +431,8 @@ const Slide09 = () => (
 
 const Slide10 = () => (
   <div>
-    <Kicker>Go-To-Market</Kicker>
+    <ToneBlob tone="cyan" />
+    <Kicker tone="cyan">Go-To-Market</Kicker>
     <Title>Three campus spikes per session.</Title>
     <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
       {[
@@ -424,6 +467,7 @@ const Slide10 = () => (
 
 const Slide11 = () => (
   <div className="text-center">
+    <ToneBlob tone="blue" />
     <div {...r(0)} className="flex justify-center">
       <span className="inline-flex items-center rounded-full border border-[#2563EB]/20 bg-[#EFF6FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563EB]">
         The Close
