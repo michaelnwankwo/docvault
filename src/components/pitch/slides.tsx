@@ -16,6 +16,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { AppLogo } from "@/components/branding/app-logo";
 import { PitchNavContext } from "./pitch-nav";
 import {
   AnimatedNumber,
@@ -70,7 +71,7 @@ function Kicker({ children, tone = "blue" }: { children: React.ReactNode; tone?:
 
 function Title({ children }: { children: React.ReactNode }) {
   return (
-    <h2 {...r(1)} className="mt-4 text-3xl font-bold leading-[1.08] tracking-tight text-[#0F172A] sm:text-5xl">
+    <h2 {...r(1)} className="mt-4 text-2xl font-bold leading-[1.12] tracking-tight text-[#0F172A] [text-wrap:balance] sm:text-3xl md:text-5xl">
       {children}
     </h2>
   );
@@ -138,9 +139,10 @@ const Slide01 = () => {
           Investor &amp; Judge Pitch · 2026
         </span>
       </div>
-      <h1 {...r(1)} className="mt-8 text-6xl font-bold tracking-tight text-[#0F172A] sm:text-8xl">
-        DOC<span className="text-[#2563EB]">vault</span>
-      </h1>
+      <h1 className="sr-only">DOCvault</h1>
+      <div {...r(1)} className="mt-8 flex justify-center">
+        <AppLogo variant="full" priority className="h-32 w-auto sm:h-44" />
+      </div>
       <p {...r(2)} className="mx-auto mt-5 max-w-3xl text-lg font-medium text-[#0F172A] sm:text-2xl">
         Registrar-Grade Academic Archive &amp; Physical-to-Digital Clearance Vault
       </p>
@@ -449,6 +451,9 @@ const Slide11 = () => (
   <div className="text-center">
     <ToneBlob tone="blue" />
     <div {...r(0)} className="flex justify-center">
+      <AppLogo variant="mark" className="h-14 w-14" />
+    </div>
+    <div {...r(0)} className="mt-4 flex justify-center">
       <span className="inline-flex items-center rounded-full border border-[#2563EB]/20 bg-[#EFF6FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563EB]">
         The Close
       </span>

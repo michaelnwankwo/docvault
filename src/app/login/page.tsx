@@ -3,7 +3,8 @@
 import * as React from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, Loader2, Mail, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, Loader2, Mail, Sparkles, Zap } from "lucide-react";
+import { AppLogo } from "@/components/branding/app-logo";
 import { APP_NAME } from "@/lib/constants";
 import { setLocalSession } from "@/lib/pin";
 import { isSupabaseConfigured, getSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -112,9 +113,7 @@ function LoginInner() {
         <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10" />
         <div className="absolute -bottom-32 -left-24 h-[28rem] w-[28rem] rounded-full bg-white/5" />
         <div className="relative flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/15">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
+          <AppLogo variant="mark" tone="white" className="h-10 w-10" />
           <div>
             <div className="text-sm font-semibold">{APP_NAME}</div>
             <div className="text-xs text-white/70">Registrar-grade student archive</div>

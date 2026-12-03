@@ -3,7 +3,8 @@
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ShieldCheck, Delete, AlertTriangle, RefreshCw } from "lucide-react";
+import { Delete, AlertTriangle, RefreshCw } from "lucide-react";
+import { AppLogo } from "@/components/branding/app-logo";
 import { resolveSession, type AppSession } from "@/lib/session";
 import { hashPin, isPinUnlocked, markPinUnlocked } from "@/lib/pin";
 import { getBackend } from "@/lib/data/storage";
@@ -146,9 +147,7 @@ export function VaultGuard({ children }: { children: React.ReactNode }) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="flex h-12 w-12 animate-pulse items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <ShieldCheck className="h-6 w-6" />
-          </div>
+          <AppLogo variant="mark" className="h-12 w-12 animate-pulse" />
           <p className="text-sm text-muted-foreground">Opening your vault…</p>
         </div>
       </div>
@@ -160,9 +159,7 @@ export function VaultGuard({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-screen items-center justify-center px-4">
         <Card className="w-full max-w-sm animate-scale-in">
           <CardHeader className="items-center text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-primary">
-              <ShieldCheck className="h-6 w-6" />
-            </div>
+            <AppLogo variant="mark" className="h-12 w-12" />
             <CardTitle>Quick PIN</CardTitle>
             <CardDescription>
               {APP_NAME} is locked. Enter your 4-digit PIN to continue.

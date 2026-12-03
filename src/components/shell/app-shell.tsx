@@ -9,9 +9,9 @@ import {
   Package,
   ScanLine,
   Settings,
-  ShieldCheck,
   CloudUpload,
 } from "lucide-react";
+import { AppLogo } from "@/components/branding/app-logo";
 import { cn, formatBytes } from "@/lib/utils";
 import { APP_NAME, NAV_ITEMS } from "@/lib/constants";
 import { useVault } from "@/lib/vault-context";
@@ -65,9 +65,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Desktop sidebar */}
         <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r glass-strong lg:flex">
         <div className="flex items-center gap-2.5 px-5 py-5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
+          <AppLogo variant="mark" className="h-9 w-9" />
           <div>
             <div className="text-sm font-semibold leading-tight">{APP_NAME}</div>
             <div className="text-[11px] text-muted-foreground">Student Document Vault</div>
@@ -119,9 +117,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile top bar */}
       <header className="sticky top-0 z-30 flex items-center justify-between border-b glass-strong px-4 py-3 lg:hidden">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <ShieldCheck className="h-4 w-4" />
-          </div>
+          <AppLogo variant="mark" className="h-8 w-8" />
           <span className="text-sm font-semibold">{APP_NAME}</span>
         </div>
         <div className="flex items-center gap-2">
